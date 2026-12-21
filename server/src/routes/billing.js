@@ -151,7 +151,7 @@ r.get('/billing/done', async (req, res) => {
   const ref = String(req.query.ref || '');
   const pay = ref ? await confirm(ref).catch(() => null) : null;
   const ok = pay?.status === 'success';
-  res.type('html').send(page('PerfectMatchup', `<h1>${ok ? 'Payment received' : 'Almost there'}</h1><p>${ok ? `Your ${esc(PLANS[pay.plan].name)} membership is active.` : 'We are still confirming your payment. Go back to the app and it will update in a moment.'}</p><a class="go" href="perfectmatchup://membership?ref=${esc(ref)}">Back to PerfectMatchup</a>`));
+  res.type('html').send(page('Perfect Matchup', `<h1>${ok ? 'Payment received' : 'Almost there'}</h1><p>${ok ? `Your ${esc(PLANS[pay.plan].name)} membership is active.` : 'We are still confirming your payment. Go back to the app and it will update in a moment.'}</p><a class="go" href="perfectmatchup://membership?ref=${esc(ref)}">Back to Perfect Matchup</a>`));
 });
 
 /* ---- pretend checkout for development (only when no Paystack key is set, never in production) ---- */
@@ -304,7 +304,7 @@ async function renewalSweep() {
     const name = PLANS[u.plan]?.name || 'membership';
     const price = PRICES[u.plan]?.[u.planCurrency || 'KES'];
     await notify(u.id, 'membership:ending', { plan: u.plan, until: u.planUntil }, { title: `Your ${name} ends soon`, body: 'Renew in a tap with M-Pesa or card.', data: { screen: 'membership' } });
-    await sendMail(u.email, `Your PerfectMatchup ${name} ends on ${u.planUntil.toDateString()}`,
+    await sendMail(u.email, `Your Perfect Matchup ${name} ends on ${u.planUntil.toDateString()}`,
       `Hi ${u.name},\n\nYour ${name} membership ends on ${u.planUntil.toDateString()}.${price ? ` Renewing costs ${money(price, u.planCurrency || 'KES')} for 30 days.` : ''}\n\nRenew from Profile > Membership in the app: ${config.appUrl}/membership\n\nIf you would rather stop, you do not need to do anything.`).catch(() => {});
   }
 }

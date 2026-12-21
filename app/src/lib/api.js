@@ -68,7 +68,7 @@ export async function api(path, { method = 'GET', body } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'Cannot reach PerfectMatchup. Check your connection.');
+    throw new ApiError(0, 'Cannot reach Perfect Matchup. Check your connection.');
   }
   return handle(res);
 }

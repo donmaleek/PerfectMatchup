@@ -1,5 +1,5 @@
 Demo profile photos: Unsplash, free Unsplash License (https://unsplash.com/license). Posed by models; the
-names, ages, jobs and answers attached to them in PerfectMatchup are fictional.
+names, ages, jobs and answers attached to them in Perfect Matchup are fictional.
 file            | photo page                                                                                         | photographer
 zoe-1/2/3       | https://unsplash.com/photos/a-woman-walking-down-a-street-holding-a-bouquet-of-flowers-Bh1GOs-HE_w (+ series) | Good Faces
 hana-1/2        | https://unsplash.com/photos/woman-in-white-shirt-wearing-black-framed-eyeglasses-o-f9IhaLB5k (+ BIQ96_ntXEo)   | Baptista Ime James

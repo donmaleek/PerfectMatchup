@@ -1,4 +1,4 @@
-/* PerfectMatchup website. Brand: raspberry rose. Type: Sora (display) + DM Sans (text). */
+/* Perfect Matchup website. Brand: raspberry rose. Type: Sora (display) + DM Sans (text). */
 :root {
   color-scheme: light;
   --brand: #d81b4f;
@@ -41,6 +41,7 @@ img, svg { max-width: 100%; display: block; }
 .nav.solid .nav-in { max-width: 1040px; }
 .logo { display: flex; align-items: center; gap: 9px; font: 600 19px Sora, sans-serif; color: var(--nav-ink, var(--brand)); text-decoration: none; letter-spacing: -0.03em; white-space: nowrap; margin-right: auto; }
 .logo b { font-weight: 800; color: var(--brand); }
+.logo .wm b { margin-left: .3em; }
 .logo .wm { display: inline-flex; align-items: center; }
 .logo .up { display: inline-flex; align-items: center; gap: 1px; margin-left: 4px; padding: 2px 6px 3px 7px; border-radius: 8px 8px 8px 2px; background: linear-gradient(135deg, #ffd66b, var(--spark) 55%, #ffad1f);
   color: #3b2200; font: italic 400 19px/1 "Instrument Serif", Georgia, serif; letter-spacing: 0; transform: translateY(-5px) rotate(-6deg); box-shadow: 0 4px 14px -4px rgba(255, 173, 31, .7);
@@ -312,7 +313,7 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .foot-links a:hover { color: #fff; transform: translateX(4px); }
 .foot-links a:hover svg, .foot-links a:focus-visible svg { opacity: 1; transform: none; }
 
-.foot-mark { position: relative; margin: clamp(56px, 8vw, 100px) 0 0; font: 800 clamp(48px, 10.4vw, 180px)/.86 Sora, sans-serif; letter-spacing: -0.05em; white-space: nowrap; text-align: center; user-select: none; --mx: 50%; --my: 50%; }
+.foot-mark { position: relative; margin: clamp(56px, 8vw, 100px) 0 0; font: 800 clamp(40px, 9.4vw, 164px)/.86 Sora, sans-serif; letter-spacing: -0.05em; white-space: nowrap; text-align: center; user-select: none; --mx: 50%; --my: 50%; }
 .foot-mark span { display: block; width: max-content; margin: 0 auto; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .14); padding-bottom: .08em; }
 .foot-mark em { font: italic 400 1.14em/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.02em; padding-left: .04em; }
 .foot-mark span:first-child em { color: var(--spark); -webkit-text-stroke: 0; text-shadow: 0 0 60px rgba(255, 200, 61, .35); display: inline-block; animation: up-float 3.2s ease-in-out infinite; }

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "PerfectMatchup",
+    "name": "Perfect Matchup",
     "slug": "perfectmatchup",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,11 +10,11 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.perfectmatchup.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "PerfectMatchup uses your camera for video dates, profile photos and a verification selfie.",
-        "NSPhotoLibraryUsageDescription": "PerfectMatchup lets you choose photos for your profile.",
-        "NSLocationWhenInUseUsageDescription": "PerfectMatchup uses your approximate location to show people near you.",
+        "NSCameraUsageDescription": "Perfect Matchup uses your camera for video dates, profile photos and a verification selfie.",
+        "NSPhotoLibraryUsageDescription": "Perfect Matchup lets you choose photos for your profile.",
+        "NSLocationWhenInUseUsageDescription": "Perfect Matchup uses your approximate location to show people near you.",
         "ITSAppUsesNonExemptEncryption": false,
-        "NSMicrophoneUsageDescription": "PerfectMatchup uses your microphone for voice and video dates.",
+        "NSMicrophoneUsageDescription": "Perfect Matchup uses your microphone for voice and video dates.",
         "UIBackgroundModes": [
           "audio"
         ]
@@ -39,7 +39,7 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "single",
-      "name": "PerfectMatchup",
+      "name": "Perfect Matchup",
       "themeColor": "#14030B"
     },
     "plugins": [
@@ -48,14 +48,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "PerfectMatchup lets you choose photos for your profile.",
-          "cameraPermission": "PerfectMatchup uses your camera for profile photos and a verification selfie."
+          "photosPermission": "Perfect Matchup lets you choose photos for your profile.",
+          "cameraPermission": "Perfect Matchup uses your camera for profile photos and a verification selfie."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "PerfectMatchup uses your approximate location to show people near you."
+          "locationWhenInUsePermission": "Perfect Matchup uses your approximate location to show people near you."
         }
       ],
       [
@@ -80,8 +80,8 @@
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "PerfectMatchup uses your camera for video dates, profile photos and a verification selfie.",
-          "microphonePermission": "PerfectMatchup uses your microphone for voice and video dates."
+          "cameraPermission": "Perfect Matchup uses your camera for video dates, profile photos and a verification selfie.",
+          "microphonePermission": "Perfect Matchup uses your microphone for voice and video dates."
         }
       ]
     ],

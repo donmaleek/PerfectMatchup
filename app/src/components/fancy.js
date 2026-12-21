@@ -1,4 +1,4 @@
-// Signature pieces of the PerfectMatchup look: wordmark, gradient rings, glass cards, the floating tab bar.
+// Signature pieces of the Perfect Matchup look: wordmark, gradient rings, glass cards, the floating tab bar.
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -14,9 +14,9 @@ export const shadow = (color, y, r, o = 0.5) => (Platform.OS === 'web' ? { boxSh
 
 export function Wordmark({ size = 21 }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }} accessibilityRole="header" accessibilityLabel="PerfectMatchup">
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }} accessibilityRole="header" accessibilityLabel="Perfect Matchup">
       <Image source={MARK} style={{ width: size * 1.7, height: size * 1.7, marginRight: -2 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-      <Text style={{ color: '#fff', fontFamily: fonts.displayHeavy, fontSize: size, letterSpacing: -0.6 }}>perfect<Text style={{ color: '#FF9AB6' }}>match</Text></Text>
+      <Text style={{ color: '#fff', fontFamily: fonts.displayHeavy, fontSize: size, letterSpacing: -0.6 }}>perfect<Text style={{ color: '#FF9AB6' }}> match</Text></Text>
       <View style={{ backgroundColor: '#FFC83D', borderRadius: 8, borderBottomLeftRadius: 3, paddingHorizontal: 6, paddingVertical: 1, marginLeft: -5, marginTop: -size * 0.55, transform: [{ rotate: '-6deg' }] }}>
         <Text style={{ color: '#3B2600', fontFamily: fonts.bold, fontSize: size * 0.6 }}>up</Text>
       </View>

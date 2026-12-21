@@ -1,4 +1,4 @@
-// The PerfectMatchup logo, and every icon, splash and share image made from it.
+// The Perfect Matchup logo, and every icon, splash and share image made from it.
 // Run: node brand/make-assets.mjs   (uses sharp from server/node_modules and fonts from app/node_modules)
 //
 // The mark: a heart made of two halves. Raspberry is one person, gold the other; the gold half sits a
@@ -93,7 +93,7 @@ fs.copyFileSync(out('site/assets/apple-touch-icon.png'), out('app/public/apple-t
 await png(svg(1200, 630, `<defs>${night('n')}${gradients('o')}<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF3D74" stop-opacity=".5"/><stop offset="1" stop-color="#FF3D74" stop-opacity="0"/></radialGradient></defs>
 <rect width="1200" height="630" fill="#14030B"/><rect width="1200" height="630" fill="url(#n)"/><circle cx="270" cy="330" r="300" fill="url(#glow)"/>
 ${`<g transform="translate(100 150) scale(5.2)">${mark('o')}</g>`}
-<text x="490" y="300" font-family="Sora" font-weight="800" font-size="76" fill="#fff" letter-spacing="-3">perfect<tspan fill="#FF9AB6">match</tspan></text>
-<g transform="translate(1040 214) rotate(-6)"><rect width="104" height="62" rx="14" fill="#FFC83D"/><rect y="44" width="18" height="18" fill="#FFC83D"/><text x="16" y="45" font-family="Sora" font-weight="700" font-size="40" fill="#3B2600">up</text><path d="M85 46V20M76 29l9-9 9 9" fill="none" stroke="#3B2600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="490" y="300" font-family="Sora" font-weight="800" font-size="76" fill="#fff" letter-spacing="-3">perfect<tspan fill="#FF9AB6" dx="22">match</tspan></text>
+<g transform="translate(1062 214) rotate(-6)"><rect width="104" height="62" rx="14" fill="#FFC83D"/><rect y="44" width="18" height="18" fill="#FFC83D"/><text x="16" y="45" font-family="Sora" font-weight="700" font-size="40" fill="#3B2600">up</text><path d="M85 46V20M76 29l9-9 9 9" fill="none" stroke="#3B2600" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
 <text x="494" y="378" font-family="Sora" font-weight="500" font-size="36" fill="#fff" fill-opacity=".86">Match up. <tspan fill="#FFC83D">Then meet up.</tspan></text>`), 'site/assets/og.png');
 console.log('Brand assets written');

@@ -194,11 +194,11 @@
       $('h2', vc).focus({ preventScroll: true });
       $('#vredo').onclick = () => { ans = []; ask(); };
       $('#vshare').onclick = async (e) => {
-        const text = `My PerfectMatchup vibe: ${type}. My top demo match: ${top.p.name}, ${top.pct}%. What's yours?`;
+        const text = `My Perfect Matchup vibe: ${type}. My top demo match: ${top.p.name}, ${top.pct}%. What's yours?`;
         const url = `${location.origin}/vibe-check`;
         const btn = e.currentTarget;
         try {
-          if (navigator.share) await navigator.share({ title: 'PerfectMatchup Vibe check', text, url });
+          if (navigator.share) await navigator.share({ title: 'Perfect Matchup Vibe check', text, url });
           else { await navigator.clipboard.writeText(`${text} ${url}`); btn.textContent = 'Copied!'; setTimeout(() => (btn.textContent = 'Share my vibe'), 1800); }
         } catch { /* share sheet closed */ }
       };

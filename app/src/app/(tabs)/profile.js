@@ -29,7 +29,7 @@ function MembershipCard({ m, onPress }) {
   const plan = m?.plan || 'free';
   const ops = plan === 'blackops';
   const until = m?.until ? new Date(m.until).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : null;
-  const title = plan === 'free' ? 'Upgrade your dating' : ops ? 'Black Ops' : 'PerfectMatchup Plus';
+  const title = plan === 'free' ? 'Upgrade your dating' : ops ? 'Black Ops' : 'Perfect Matchup Plus';
   const sub = plan === 'free' ? 'Plus: unlimited likes and see who likes you. Black Ops: a matchmaker and total discretion.' : `${m.autoRenew ? 'Renews' : 'Active until'} ${until}. Tap to manage.`;
   return (
     <Squeeze onPress={onPress} label={title} scaleTo={0.98} style={{ marginTop: 18, borderRadius: 24 }}>

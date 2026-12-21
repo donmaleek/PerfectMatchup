@@ -348,13 +348,13 @@ export default function Chat() {
   };
   const sharePlan = async (m) => {
     try {
-      await Share.share({ message: `I'm going on a date with ${o.name} from PerfectMatchup: ${m.body}${m.meta?.when ? `, ${m.meta.when}` : ''}. I'll check in with you after.` });
+      await Share.share({ message: `I'm going on a date with ${o.name} from Perfect Matchup: ${m.body}${m.meta?.when ? `, ${m.meta.when}` : ''}. I'll check in with you after.` });
     } catch {
       toast('Sharing is not available here.');
     }
   };
   const callNow = (video) => {
-    if (!calls?.supported) { toast('Calls need a newer browser or the PerfectMatchup app.'); return; }
+    if (!calls?.supported) { toast('Calls need a newer browser or the Perfect Matchup app.'); return; }
     if (calls.call) return;
     setSheet(null);
     calls.start(id, { id: o.id, name: o.name, photo: o.photos[0] }, video);

@@ -1,4 +1,4 @@
-// PerfectMatchup website: links "open the app" buttons and fills in demo profile photos.
+// Perfect Matchup website: links "open the app" buttons and fills in demo profile photos.
 {
   // The web app lives on app.<your domain>. On a local preview it is the Expo dev server.
   const host = location.hostname;
@@ -218,7 +218,7 @@
     const note = box.querySelector('.store-note');
     box.querySelectorAll('.store-badge').forEach((b) => b.addEventListener('click', () => {
       const dev = b.dataset.store;
-      note.innerHTML = `<b>${dev === 'iPhone' ? 'Landing on the App Store soon.' : 'Landing on Google Play soon.'}</b> PerfectMatchup already works in your ${dev} browser, with the same account. <a href="${web}">Open the web app →</a>`;
+      note.innerHTML = `<b>${dev === 'iPhone' ? 'Landing on the App Store soon.' : 'Landing on Google Play soon.'}</b> Perfect Matchup already works in your ${dev} browser, with the same account. <a href="${web}">Open the web app →</a>`;
       note.classList.remove('show'); void note.offsetWidth; note.classList.add('show');
       box.dataset.active = dev;
     }));

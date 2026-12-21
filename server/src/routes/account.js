@@ -61,7 +61,7 @@ r.post('/auth/forgot', authLimit, async (req, res) => {
   if (user && !user.banned) {
     const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
     await db.user.update({ where: { id: user.id }, data: { resetCodeHash: await bcrypt.hash(code, 10), resetExpires: new Date(Date.now() + 30 * 60e3), resetTries: 0 } });
-    await sendMail(email, 'Your PerfectMatchup reset code', `Hi ${user.name},\n\nYour code to reset your PerfectMatchup password is ${code}. It expires in 30 minutes.\n\nIf you did not ask for this, you can ignore this email.`).catch((e) => console.error('[mail]', e.message));
+    await sendMail(email, 'Your Perfect Matchup reset code', `Hi ${user.name},\n\nYour code to reset your Perfect Matchup password is ${code}. It expires in 30 minutes.\n\nIf you did not ask for this, you can ignore this email.`).catch((e) => console.error('[mail]', e.message));
   }
   res.json({ ok: true });
 });

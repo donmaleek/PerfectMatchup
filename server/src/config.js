@@ -20,7 +20,7 @@ export const config = {
   smtp: env.SMTP_HOST
     ? { host: env.SMTP_HOST, port: Number(env.SMTP_PORT || 587), secure: env.SMTP_PORT === '465', auth: env.SMTP_USER ? { user: env.SMTP_USER, pass: env.SMTP_PASS } : undefined }
     : null,
-  mailFrom: env.MAIL_FROM || 'PerfectMatchup <no-reply@localhost>',
+  mailFrom: env.MAIL_FROM || 'Perfect Matchup <no-reply@localhost>',
   // The web app's address, where Paystack sends people back after paying.
   appUrl: (env.APP_URL || env.PUBLIC_URL || 'http://localhost:8081').replace(/\/$/, ''),
   // Calls: STUN finds a direct path; TURN relays when networks block it (common on mobile data). See README.

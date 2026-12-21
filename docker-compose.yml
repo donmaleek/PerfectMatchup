@@ -1,4 +1,4 @@
-# PerfectMatchup production stack: PostgreSQL + API + Caddy (web app, HTTPS, reverse proxy) + coturn (call relay).
+# Perfect Matchup production stack: PostgreSQL + API + Caddy (web app, HTTPS, reverse proxy) + coturn (call relay).
 # Usage on the server:  cp .env.example .env  (fill it in)  then  docker compose up -d --build
 services:
   db:

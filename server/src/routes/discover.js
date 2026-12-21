@@ -118,7 +118,7 @@ r.post('/swipes', async (req, res) => {
 
   const back = await db.swipe.findUnique({ where: { fromId_toId: { fromId: target.id, toId: me.id } } });
   if (!back || back.kind === 'pass') {
-    await notify(target.id, 'liked', { spark: b.kind === 'spark' }, b.kind === 'spark' ? { title: 'Someone sent you a Spark', body: 'Open PerfectMatchup to see who.' } : { title: 'You have a new like', body: 'Someone likes you. Open PerfectMatchup to see.' });
+    await notify(target.id, 'liked', { spark: b.kind === 'spark' }, b.kind === 'spark' ? { title: 'Someone sent you a Spark', body: 'Open Perfect Matchup to see who.' } : { title: 'You have a new like', body: 'Someone likes you. Open Perfect Matchup to see.' });
     return res.json({ match: null });
   }
 

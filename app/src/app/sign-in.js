@@ -210,7 +210,7 @@ export default function SignIn() {
     }
     if (step === 1) {
       if (age == null) return fail('Enter your birthday as YYYY-MM-DD');
-      if (age < 18) return fail('PerfectMatchup is for adults 18 and over');
+      if (age < 18) return fail('Perfect Matchup is for adults 18 and over');
       if (age > 120) return fail('Check the year of your birthday');
       if (!f.gender) return fail('Choose how you identify');
     }
@@ -279,10 +279,10 @@ export default function SignIn() {
                   style={({ hovered, pressed }) => [st.home, (hovered || pressed) && st.homeOn]}>
                   <Ionicons name="arrow-back" size={18} color="#fff" />
                 </Pressable>
-                <Pressable onPress={goHome} accessibilityRole="link" accessibilityLabel="PerfectMatchup home"
+                <Pressable onPress={goHome} accessibilityRole="link" accessibilityLabel="Perfect Matchup home"
                   style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 10 }, pressed && { opacity: 0.8 }]}>
                   <Beat />
-                  <Text style={st.word}>perfect<Text style={{ color: '#FF9AB6' }}>match</Text></Text>
+                  <Text style={st.word}>perfect<Text style={{ color: '#FF9AB6' }}> match</Text></Text>
                   <View style={st.up}><Text style={st.upT}>up ↑</Text></View>
                 </Pressable>
               </View>

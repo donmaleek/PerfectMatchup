@@ -12,13 +12,13 @@ nav = home[home.index('<header class="nav"'):home.index('<main>')]
 foot = home[home.index('<footer class="foot">'):home.index('</footer>') + 9]
 
 PAGES = {
-    'how-it-works': ('How it works | PerfectMatchup', 'From the first like to the first date: how PerfectMatchup matches you, gets you talking and gets you out the door.'),
-    'vibe-check': ('Vibe check | PerfectMatchup', 'Eight quick questions, sixty seconds. See who you would click with, and why.'),
-    'features': ('Features | PerfectMatchup', 'Prompts you can like, opening moves, real compatibility scores, daily picks, date plans and safety built in.'),
-    'safety': ('Safety | PerfectMatchup', 'How PerfectMatchup keeps members safe, and how to date safely before, during and after you meet.'),
-    'faq': ('FAQ | PerfectMatchup', 'Answers to common questions about PerfectMatchup: matching, chats, safety, privacy and your account.'),
-    'pricing': ('Pricing | PerfectMatchup', 'Free to match, for good. Plus for more reach, and Black Ops for discreet, matchmaker-assisted dating. Pay with M-Pesa or card.'),
-    'black-ops': ('Black Ops | PerfectMatchup', 'Discreet, assisted dating: a personal matchmaker, three hand-picked introductions a week, and total discretion. By application.'),
+    'how-it-works': ('How it works | Perfect Matchup', 'From the first like to the first date: how Perfect Matchup matches you, gets you talking and gets you out the door.'),
+    'vibe-check': ('Vibe check | Perfect Matchup', 'Eight quick questions, sixty seconds. See who you would click with, and why.'),
+    'features': ('Features | Perfect Matchup', 'Prompts you can like, opening moves, real compatibility scores, daily picks, date plans and safety built in.'),
+    'safety': ('Safety | Perfect Matchup', 'How Perfect Matchup keeps members safe, and how to date safely before, during and after you meet.'),
+    'faq': ('FAQ | Perfect Matchup', 'Answers to common questions about Perfect Matchup: matching, chats, safety, privacy and your account.'),
+    'pricing': ('Pricing | Perfect Matchup', 'Free to match, for good. Plus for more reach, and Black Ops for discreet, matchmaker-assisted dating. Pay with M-Pesa or card.'),
+    'black-ops': ('Black Ops | Perfect Matchup', 'Discreet, assisted dating: a personal matchmaker, three hand-picked introductions a week, and total discretion. By application.'),
 }
 
 for slug, (title, desc) in PAGES.items():

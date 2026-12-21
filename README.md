@@ -1,4 +1,4 @@
-# PerfectMatchup
+# Perfect Matchup
 
 A dating app that combines the best features of Tinder, Bumble, Hinge, OkCupid and Coffee Meets Bagel, plus features of its own. One codebase builds the **iPhone app, the Android app and the web app**. Behind them are a Node.js API with PostgreSQL, and a public **website** with privacy, terms and safety pages.
 
@@ -78,7 +78,7 @@ You need a domain name (for example `yourdomain.com`) and SSH access to the serv
 
 ### The live server (shared with other sites)
 
-The production server already runs other sites behind its own **nginx**, so PerfectMatchup runs there the same way they do, not with Docker (Docker's Caddy would fight nginx for ports 80 and 443):
+The production server already runs other sites behind its own **nginx**, so Perfect Matchup runs there the same way they do, not with Docker (Docker's Caddy would fight nginx for ports 80 and 443):
 
 | What | Where |
 |---|---|

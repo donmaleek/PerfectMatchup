@@ -1,4 +1,4 @@
-# PerfectMatchup: how it makes money
+# Perfect Matchup: how it makes money
 
 Decided December 2026: Free, Plus and Black Ops; Black Ops at $50 a month; Paystack; local prices in Kenya; Incognito moves to Plus. Built: see "Memberships and payments" in the README. Items marked *later* are not built yet.
 
@@ -70,7 +70,7 @@ For people who cannot be seen on a dating app (public figures, executives, the n
 - **Kenya needs M-Pesa.** **Paystack** takes M-Pesa and cards for a Kenyan business; Flutterwave is the alternative. Stripe does not accept Kenya-registered businesses directly. M-Pesa does not auto-renew like a card, so treat M-Pesa purchases as paid periods with a reminder and a one-tap STK push to renew.
 - **Web first.** The web app is live today and web payments avoid the 15 to 30% app-store fee.
 - **App stores.** Apple and Google require their own in-app purchase for digital extras sold inside the native apps (Plus, and the discretion features of Black Ops). When the native apps ship, add in-app purchase (for example through RevenueCat) so that whatever someone buys in any place unlocks the same account. Check with Apple whether the matchmaker service can count as a person-to-person service.
-- **Legal.** Terms need auto-renewal, cancellation and refund wording (the refund window is still a placeholder in the Terms). The FAQ answer "Is PerfectMatchup free?" should mention Plus and Black Ops.
+- **Legal.** Terms need auto-renewal, cancellation and refund wording (the refund window is still a placeholder in the Terms). The FAQ answer "Is Perfect Matchup free?" should mention Plus and Black Ops.
 
 ## Decisions made
 
