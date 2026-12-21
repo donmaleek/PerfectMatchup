@@ -21,6 +21,11 @@ const preview = (m, meId) => {
   const who = l.senderId === meId ? 'You: ' : '';
   if (l.kind === 'plan') return `${who}Date idea: ${l.body}`;
   if (l.kind === 'game') return 'This or That';
+  if (l.kind === 'call') {
+    const kind = l.meta?.video ? 'video call' : 'voice call';
+    if (l.meta?.status === 'completed') return `${l.meta.video ? 'Video' : 'Voice'} call · ${Math.floor(l.meta.duration / 60)}:${String(l.meta.duration % 60).padStart(2, '0')}`;
+    return l.senderId === meId ? `You called · no answer` : `Missed ${kind}`;
+  }
   if (l.kind === 'comment' && l.meta?.prompt) return `${who}${l.body}`;
   return who + l.body;
 };

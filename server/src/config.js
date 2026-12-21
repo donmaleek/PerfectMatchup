@@ -23,6 +23,13 @@ export const config = {
   mailFrom: env.MAIL_FROM || 'PerfectMatchup <no-reply@localhost>',
   // The web app's address, where Paystack sends people back after paying.
   appUrl: (env.APP_URL || env.PUBLIC_URL || 'http://localhost:8081').replace(/\/$/, ''),
+  // Calls: STUN finds a direct path; TURN relays when networks block it (common on mobile data). See README.
+  rtc: {
+    stun: (env.STUN_URLS || 'stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302').split(',').map((s) => s.trim()).filter(Boolean),
+    turn: (env.TURN_URLS || '').split(',').map((s) => s.trim()).filter(Boolean),
+    turnSecret: env.TURN_SECRET || '',
+    ringSeconds: 35,
+  },
   paystack: {
     secret: env.PAYSTACK_SECRET_KEY || '',
     // Without a key, development uses a pretend checkout page so the whole flow can be tried. Never in production.

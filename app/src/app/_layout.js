@@ -12,6 +12,8 @@ import { Loading, ToastHost } from '../components/ui';
 import MatchOverlay from '../components/MatchOverlay';
 import { takeNext } from '../lib/handoff';
 import { UpgradeHost } from '../components/Upgrade';
+import CallScreen from '../components/CallScreen';
+import { CallProvider } from '../lib/calls';
 
 function useNotificationTaps() {
   const router = useRouter();
@@ -43,7 +45,7 @@ function Root() {
     if (next) setTimeout(() => router.replace(next), 0);
   }, [ready, signedIn, router]);
   if (!ready) return <Loading />;
-  return (
+  const app = (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <StatusBar style={c.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
@@ -63,9 +65,12 @@ function Root() {
       </Stack>
       {signedIn ? <MatchOverlay /> : null}
       {signedIn ? <UpgradeHost /> : null}
+      {signedIn ? <CallScreen /> : null}
       <ToastHost />
     </View>
   );
+  // Calls live above every screen, so someone can ring you wherever you are in the app.
+  return signedIn ? <CallProvider key={me.id}>{app}</CallProvider> : app;
 }
 
 export default function Layout() {

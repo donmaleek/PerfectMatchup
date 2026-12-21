@@ -5,6 +5,9 @@ import { publicProfile } from '../profiles.js';
 import { notify } from '../realtime.js';
 import { THIS_OR_THAT, DATE_IDEAS } from '../questions.js';
 import { config } from '../config.js';
+import { isOnline } from '../realtime.js';
+import { iceServers } from '../calls.js';
+import { isIncognito, planOf } from '../plans.js';
 
 const r = Router();
 r.use(auth);
@@ -13,11 +16,10 @@ const userInc = { include: { photos: { orderBy: { position: 'asc' } }, answers: 
 export const matchInclude = { userA: userInc, userB: userInc };
 
 const otherOf = (m, meId) => (m.userAId === meId ? m.userB : m.userA);
-const videoUrl = (m) => `https://meet.jit.si/PerfectMatchup-${m.videoRoom}`;
 const active = (m) => !m.unmatchedAt && (!m.expiresAt || m.expiresAt.getTime() > Date.now());
 
 export function messageOut(m) {
-  return { id: m.id, matchId: m.matchId, senderId: m.senderId, kind: m.kind, body: m.body, meta: m.meta, createdAt: m.createdAt, readAt: m.readAt };
+  return { id: m.id, matchId: m.matchId, senderId: m.senderId, kind: m.kind, body: m.body, meta: m.meta, reactions: m.reactions || {}, createdAt: m.createdAt, readAt: m.readAt };
 }
 
 export async function matchSummary(m, me) {
@@ -33,7 +35,8 @@ export async function matchSummary(m, me) {
     createdAt: m.createdAt,
     expiresAt: m.expiresAt,
     extended: m.extended,
-    videoUrl: videoUrl(m),
+    // Online now, unless they chose to be private (incognito or Black Ops).
+    online: !isIncognito(other) && planOf(other).id !== 'blackops' && isOnline(other.id),
     other: publicProfile(other, me, { matched: true }),
     lastMessage: last ? messageOut(last) : null,
     unread,
@@ -56,6 +59,23 @@ async function post(m, me, data) {
   await notify(other.id, 'message', messageOut(msg), { title: me.name, body: preview.slice(0, 120), data: { matchId: m.id } });
   return messageOut(msg);
 }
+
+r.get('/rtc/ice', (req, res) => res.json({ iceServers: iceServers(req.user.id) }));
+
+const REACTIONS = ['❤️', '😂', '😮', '🔥', '👏', '😢'];
+r.post('/messages/:id/react', async (req, res) => {
+  const { emoji } = parse(z.object({ emoji: z.string().nullable() }), req.body);
+  if (emoji && !REACTIONS.includes(emoji)) throw new HttpError(400, 'Unknown reaction');
+  const msg = await db.message.findUnique({ where: { id: req.params.id }, include: { match: { include: matchInclude } } });
+  if (!msg || (msg.match.userAId !== req.user.id && msg.match.userBId !== req.user.id) || !active(msg.match)) throw new HttpError(404, 'Message not found');
+  const reactions = { ...(msg.reactions || {}) };
+  if (emoji) reactions[req.user.id] = emoji;
+  else delete reactions[req.user.id];
+  const up = messageOut(await db.message.update({ where: { id: msg.id }, data: { reactions } }));
+  const other = otherOf(msg.match, req.user.id);
+  await notify(other.id, 'message:update', up, emoji && msg.senderId === other.id ? { title: req.user.name, body: `Reacted ${emoji} to your message`, data: { matchId: msg.matchId } } : null);
+  res.json(up);
+});
 
 r.get('/matches', async (req, res) => {
   const me = req.user;

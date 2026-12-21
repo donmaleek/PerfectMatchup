@@ -3,6 +3,7 @@ import { Expo } from 'expo-server-sdk';
 import { db, verifyToken } from './lib.js';
 import { config } from './config.js';
 import { isQuiet } from './plans.js';
+import { attachCalls } from './calls.js';
 
 let io;
 const expo = new Expo();
@@ -23,6 +24,7 @@ export function initRealtime(httpServer) {
     const uid = socket.data.userId;
     socket.join(`user:${uid}`);
     online.set(uid, (online.get(uid) || 0) + 1);
+    attachCalls(io, socket, uid, notify);
     socket.on('typing', async ({ matchId } = {}) => {
       if (typeof matchId !== 'string') return;
       const m = await db.match.findUnique({ where: { id: matchId } });
@@ -37,6 +39,8 @@ export function initRealtime(httpServer) {
     });
   });
 }
+
+export const isOnline = (userId) => online.has(userId);
 
 /** Send an event to a user's open apps; if none are open, fall back to a push notification. */
 export async function notify(userId, event, payload, push) {

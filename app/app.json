@@ -10,10 +10,14 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.perfectmatchup.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "PerfectMatchup uses your camera to take profile photos and a verification selfie.",
+        "NSCameraUsageDescription": "PerfectMatchup uses your camera for video dates, profile photos and a verification selfie.",
         "NSPhotoLibraryUsageDescription": "PerfectMatchup lets you choose photos for your profile.",
         "NSLocationWhenInUseUsageDescription": "PerfectMatchup uses your approximate location to show people near you.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "PerfectMatchup uses your microphone for voice and video dates.",
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -26,7 +30,10 @@
       "package": "com.perfectmatchup.app",
       "permissions": [
         "CAMERA",
-        "ACCESS_COARSE_LOCATION"
+        "ACCESS_COARSE_LOCATION",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "BLUETOOTH_CONNECT"
       ]
     },
     "web": {
@@ -69,7 +76,14 @@
           }
         }
       ],
-      "expo-font"
+      "expo-font",
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "PerfectMatchup uses your camera for video dates, profile photos and a verification selfie.",
+          "microphonePermission": "PerfectMatchup uses your microphone for voice and video dates."
+        }
+      ]
     ],
     "scheme": "perfectmatchup",
     "extra": {

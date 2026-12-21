@@ -36,11 +36,12 @@ PerfectMatchup/
 | **This or That** game between two matches | Original | Chat |
 | **Date planner**: suggests ideas from shared interests; accept with one tap | Original | Chat |
 | **Date safety**: share your plan, video date first, report, unmatch | Original | Chat |
-| Live chat with typing indicator and read receipts, push notifications | All | Chat |
+| **In-app voice and video calls**: ringing, accept or voice-only, picture in picture, mute, flip camera, conversation ideas during the call, call history with call back | Original | Chat |
+| Live chat: typing dots, delivered and seen receipts, online status, reactions (hold a message, or double-tap for ❤️), day separators, push notifications | All | Chat |
 | Report and block (blocks at once), admin moderation, bans | Required by app stores | Profile view, Admin |
 | Delete account, password reset by emailed code | Required by app stores | Profile, Sign in |
 
-Video dates open a private [Jitsi Meet](https://meet.jit.si) room for each match, so nobody shares a phone number.
+Calls happen inside the app between matches only, so nobody shares a phone number. They are peer to peer (WebRTC) and never recorded: sound and video go straight between the two phones, through the `turn` relay on your server only when a network blocks a direct path. The chat socket carries the ringing. A call that rings for 35 seconds without an answer becomes a missed call, and the caller's phone gets a push notification "X is calling" when the app is closed. Incognito and Black Ops members never show as online.
 
 ## Put it on your Contabo server
 
@@ -60,7 +61,7 @@ You need a domain name (for example `yourdomain.com`) and SSH access to the serv
    ```
    The script:
    - installs Docker
-   - opens ports 22, 80 and 443
+   - opens ports 22, 80 and 443, and the call relay ports (3478, and 49160 to 49200 udp)
    - adds swap memory
    - generates secure secrets into `.env`
    - builds and starts everything
@@ -103,6 +104,7 @@ The apps are built in the cloud with Expo's EAS service, so you don't need a Mac
 - **Content moderation.** Built in: reporting, blocking, admin review and bans.
 - **Account deletion inside the app.** Built in.
 - **An 18+ age rating.** Set this in the store listing. The app also refuses sign-ups under 18.
+- **Microphone and camera permissions** are explained in `app.json` (calls, photos and the verification selfie).
 - **A demo account for the reviewers.** Create a real one on your live server and give its details in the review notes. The `@perfectmatch.test` seed accounts are for local testing only.
 
 ## Run it locally (for developers)
@@ -148,6 +150,8 @@ Without SMTP settings, the API prints password-reset codes to its log instead of
   - move candidate filtering into SQL with PostGIS
 - Verification is a selfie that an admin compares by eye. Automatic face matching would need a paid service (for example AWS Rekognition).
 - No payments yet. Sparks, reveals and Boost are free with daily limits (see `server/src/config.js`). A subscription tier would use RevenueCat or the stores' in-app purchases.
+- Calls need a development, preview or store build on phones (`react-native-webrtc` is not in Expo Go). On the web they work in any current browser. A call does not ring through a locked iPhone like a phone call (that needs CallKit and VoIP push); the caller sees "Ringing…" while the other person gets a push notification.
+- The call relay (coturn) needs ports 3478 tcp and udp and 49160 to 49200 udp open. `deploy/setup-server.sh` opens them with ufw; if Contabo's firewall panel is on, open them there too.
 - The schema is applied with `prisma db push` on startup, which refuses changes that would lose data. Before making destructive schema changes on a live app, switch to `prisma migrate`.
 
 ## Hero film

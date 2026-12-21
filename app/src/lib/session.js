@@ -88,9 +88,14 @@ export function SessionProvider({ children }) {
   useEffect(() => { if (me?.name) setMemberHint(me); }, [me?.name]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sendTyping = useCallback((matchId) => socket.current?.emit('typing', { matchId }), []);
+  /** Send a socket event (calls use this), with an optional acknowledgement callback. */
+  const socketEmit = useCallback((event, payload, ack) => {
+    if (!socket.current?.connected) { ack?.({ error: 'You are offline. Check your connection.' }); return; }
+    socket.current.emit(event, payload, ack);
+  }, []);
 
   return (
-    <Ctx.Provider value={{ ready, me, setMe, meta, signIn, signOut, newMatch, setNewMatch, unread, refreshUnread, subscribe, emit, sendTyping }}>
+    <Ctx.Provider value={{ ready, me, setMe, meta, signIn, signOut, newMatch, setNewMatch, unread, refreshUnread, subscribe, emit, sendTyping, socketEmit }}>
       {children}
     </Ctx.Provider>
   );
