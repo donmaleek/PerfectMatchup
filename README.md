@@ -76,6 +76,25 @@ You need a domain name (for example `yourdomain.com`) and SSH access to the serv
 **Backups** run nightly into `/opt/perfectmatch/backups` and are kept for 14 days. Copy them off the server regularly, because a backup on the same server doesn't protect you if the server is lost.
 **Logs:** `docker compose logs -f api`
 
+### The live server (shared with other sites)
+
+The production server already runs other sites behind its own **nginx**, so PerfectMatchup runs there the same way they do, not with Docker (Docker's Caddy would fight nginx for ports 80 and 443):
+
+| What | Where |
+|---|---|
+| Code, one folder per release | `/opt/perfectmatchup-releases/<release>`, with `/opt/perfectmatchup/current` pointing at the live one |
+| Secrets (database, JWT, TURN, SMTP, Paystack) | `/opt/perfectmatchup-secrets/perfectmatchup.env` (only root can read it) |
+| API | pm2 process `perfectmatchup-api` on `127.0.0.1:4230`, started from `/opt/perfectmatchup/ecosystem.config.cjs` |
+| Database | the server's PostgreSQL 16, database and user `perfectmatchup` |
+| Photos | `/opt/perfectmatchup-data/uploads` (kept between releases) |
+| Website and web app | nginx: `/etc/nginx/conf.d/perfectmatchup.conf` serves `site/` on perfectmatchup.com and `app/dist` plus the API on app.perfectmatchup.com |
+| Call relay | coturn (`/etc/turnserver.conf`), ports 3478 and 49160 to 49200 udp |
+| Backups | `/opt/perfectmatchup/backup.sh` at 03:25 nightly into `/opt/perfectmatchup-backups`, kept 14 days |
+
+**HTTPS:** certbot issued one certificate for perfectmatchup.com, www and app (`certbot --nginx -d perfectmatchup.com -d www.perfectmatchup.com -d app.perfectmatchup.com`); the certbot timer renews it automatically.
+
+**A new release:** build the web app (`cd app && EXPO_PUBLIC_SITE_URL=https://perfectmatchup.com npx expo export --platform web --output-dir dist`), copy `server/` (without `node_modules` or `.env`), `site/` and `app/dist` into a new release folder. In its `server/` run `npm ci --omit=dev && npx prisma generate`, then `npx prisma db push` with `DATABASE_URL` from the secrets file. Then point `current` at the release and run `pm2 restart perfectmatchup-api`. To roll back, point `current` at the previous release and restart.
+
 ## Build the iPhone and Android apps
 
 The apps are built in the cloud with Expo's EAS service, so you don't need a Mac.

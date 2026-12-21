@@ -56,7 +56,8 @@ app.use((err, _req, res, _next) => {
 const server = http.createServer(app);
 initRealtime(server);
 startBillingJobs();
-server.listen(config.port, () => console.log(`PerfectMatchup API listening on :${config.port}`));
+// HOST=127.0.0.1 keeps the API private behind a reverse proxy on the same machine.
+server.listen(config.port, process.env.HOST || undefined, () => console.log(`PerfectMatchup API listening on ${process.env.HOST || ''}:${config.port}`));
 
 const stop = async () => {
   server.close();

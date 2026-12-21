@@ -7,22 +7,22 @@
       "developmentClient": true,
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://app.YOUR_SITE_DOMAIN",
-        "EXPO_PUBLIC_SITE_URL": "https://YOUR_SITE_DOMAIN"
+        "EXPO_PUBLIC_API_URL": "https://app.perfectmatchup.com",
+        "EXPO_PUBLIC_SITE_URL": "https://perfectmatchup.com"
       }
     },
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://app.YOUR_SITE_DOMAIN",
-        "EXPO_PUBLIC_SITE_URL": "https://YOUR_SITE_DOMAIN"
+        "EXPO_PUBLIC_API_URL": "https://app.perfectmatchup.com",
+        "EXPO_PUBLIC_SITE_URL": "https://perfectmatchup.com"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://app.YOUR_SITE_DOMAIN",
-        "EXPO_PUBLIC_SITE_URL": "https://YOUR_SITE_DOMAIN"
+        "EXPO_PUBLIC_API_URL": "https://app.perfectmatchup.com",
+        "EXPO_PUBLIC_SITE_URL": "https://perfectmatchup.com"
       }
     }
   },
