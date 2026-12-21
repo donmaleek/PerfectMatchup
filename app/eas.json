@@ -1,0 +1,32 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://app.YOUR_SITE_DOMAIN",
+        "EXPO_PUBLIC_SITE_URL": "https://YOUR_SITE_DOMAIN"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://app.YOUR_SITE_DOMAIN",
+        "EXPO_PUBLIC_SITE_URL": "https://YOUR_SITE_DOMAIN"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://app.YOUR_SITE_DOMAIN",
+        "EXPO_PUBLIC_SITE_URL": "https://YOUR_SITE_DOMAIN"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}

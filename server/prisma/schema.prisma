@@ -1,0 +1,252 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  name          String
+  birthdate     DateTime
+  gender        String // woman | man | nonbinary
+  interestedIn  String[] // genders this user wants to see
+  bio           String    @default("")
+  job           String    @default("")
+  tags          String[]
+  prompts       Json      @default("[]") // [{ q, a }]
+  openingMove   String    @default("")
+  mode          String    @default("date") // date | friends
+  incognito     Boolean   @default(false)
+  lat           Float?
+  lng           Float?
+  maxDistanceKm Int       @default(50)
+  ageMin        Int       @default(18)
+  ageMax        Int       @default(99)
+  verified      String    @default("none") // none | pending | verified | rejected
+  verifySelfie  String?
+  boostedUntil  DateTime?
+  // Membership. The plan counts only while planUntil is in the future (see src/plans.js).
+  plan          String    @default("free") // free | plus | blackops
+  planUntil     DateTime?
+  planCurrency  String? // KES | USD, the currency of the last payment, used for renewals
+  autoRenew     Boolean   @default(false)
+  payAuth       String? // Paystack reusable card authorization, for automatic renewal
+  remindedFor   DateTime? // the planUntil we last sent a renewal reminder for
+  // Black Ops discretion (only honoured while on Black Ops)
+  blurPhotos    Boolean   @default(false) // photos stay blurred to anyone you have not matched with
+  quietPush     Boolean   @default(false) // notifications never say who or what
+  verifiedOnly  Boolean   @default(false) // only see and be seen by verified members
+  isAdmin       Boolean   @default(false)
+  banned        Boolean   @default(false)
+  pushToken     String?
+  resetCodeHash String?
+  resetExpires  DateTime?
+  resetTries    Int       @default(0)
+  lastActive    DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+
+  photos        Photo[]
+  answers       Answer[]
+  swipesFrom    Swipe[]        @relation("swipeFrom")
+  swipesTo      Swipe[]        @relation("swipeTo")
+  matchesA      Match[]        @relation("matchA")
+  matchesB      Match[]        @relation("matchB")
+  messages      Message[]
+  reportsMade   Report[]       @relation("reporter")
+  reportsGot    Report[]       @relation("reported")
+  feedback      DateFeedback[]
+  payments      Payment[]
+  boosts        BoostLog[]
+  application   BlackOpsApplication?
+  introsA       Intro[]        @relation("introA")
+  introsB       Intro[]        @relation("introB")
+
+  @@index([mode, gender])
+}
+
+model Photo {
+  id       String @id @default(cuid())
+  userId   String
+  url      String
+  blurUrl  String
+  position Int    @default(0)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Answer {
+  userId     String
+  questionId Int
+  answer     Int
+  accepted   Int[]
+  importance Int    @default(10)
+  user       User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, questionId])
+}
+
+model Swipe {
+  id          String   @id @default(cuid())
+  fromId      String
+  toId        String
+  kind        String // like | pass | spark
+  promptIndex Int?
+  comment     String?
+  createdAt   DateTime @default(now())
+  from        User     @relation("swipeFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to          User     @relation("swipeTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId])
+  @@index([toId, kind])
+}
+
+model Match {
+  id          String    @id @default(cuid())
+  userAId     String
+  userBId     String
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime? // null once someone has sent the first message
+  extended    Boolean   @default(false)
+  unmatchedAt DateTime?
+  videoRoom   String
+  userA       User      @relation("matchA", fields: [userAId], references: [id], onDelete: Cascade)
+  userB       User      @relation("matchB", fields: [userBId], references: [id], onDelete: Cascade)
+  messages    Message[]
+  feedback    DateFeedback[]
+
+  @@unique([userAId, userBId])
+}
+
+model Message {
+  id        String    @id @default(cuid())
+  matchId   String
+  senderId  String
+  kind      String    @default("text") // text | comment | game | plan
+  body      String
+  meta      Json?
+  createdAt DateTime  @default(now())
+  readAt    DateTime?
+  match     Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  sender    User      @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+}
+
+model Report {
+  id         String   @id @default(cuid())
+  reporterId String
+  reportedId String
+  reason     String
+  details    String   @default("")
+  status     String   @default("open") // open | resolved
+  createdAt  DateTime @default(now())
+  reporter   User     @relation("reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reported   User     @relation("reported", fields: [reportedId], references: [id], onDelete: Cascade)
+}
+
+model Block {
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+model Reveal {
+  userId     String
+  revealedId String
+  createdAt  DateTime @default(now())
+
+  @@id([userId, revealedId])
+}
+
+model DailyUsage {
+  userId  String
+  day     String // YYYY-MM-DD (UTC)
+  sparks  Int    @default(0)
+  reveals Int    @default(0)
+  likes   Int    @default(0)
+
+  @@id([userId, day])
+}
+
+model DateFeedback {
+  id        String   @id @default(cuid())
+  userId    String
+  matchId   String
+  rating    Int // 1 great, 2 okay, 3 not for me
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, matchId])
+}
+
+model Payment {
+  id         String    @id @default(cuid())
+  userId     String
+  reference  String    @unique
+  plan       String // plus | blackops
+  amount     Int // in the currency's subunit (cents)
+  currency   String // KES | USD
+  periodDays Int       @default(30)
+  status     String    @default("pending") // pending | success | failed
+  channel    String? // card | mobile_money | test
+  renewal    Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  paidAt     DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model BoostLog {
+  id        String   @id @default(cuid())
+  userId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model BlackOpsApplication {
+  id         String    @id @default(cuid())
+  userId     String    @unique
+  about      String // a little about you
+  lookingFor String // who you hope to meet
+  discretion String    @default("") // what discretion means for you
+  contact    String // phone or WhatsApp for the matchmaker's call
+  callTime   String    @default("") // best time to call
+  status     String    @default("pending") // pending | approved | declined
+  note       String    @default("") // the matchmaker's reply
+  createdAt  DateTime  @default(now())
+  reviewedAt DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// A matchmaker introduction. Double opt-in: neither side sees the other's full profile until both say yes.
+model Intro {
+  id        String   @id @default(cuid())
+  aId       String
+  bId       String
+  noteA     String // shown to A, about B
+  noteB     String // shown to B, about A
+  aSays     String? // yes | no
+  bSays     String?
+  status    String   @default("pending") // pending | matched | declined
+  matchId   String?
+  createdAt DateTime @default(now())
+  a         User     @relation("introA", fields: [aId], references: [id], onDelete: Cascade)
+  b         User     @relation("introB", fields: [bId], references: [id], onDelete: Cascade)
+
+  @@index([aId])
+  @@index([bId])
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="ar" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FF4D80"/><stop offset=".6" stop-color="#D81B4F"/><stop offset="1" stop-color="#A3103A"/></linearGradient>
+<linearGradient id="ag" x1=".3" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#FF8A3D"/><stop offset=".55" stop-color="#FFB443"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
+<clipPath id="aL"><rect x="-5" y="-5" width="35.6" height="80"/></clipPath>
+<clipPath id="aR"><rect x="33.4" y="-5" width="40" height="80"/></clipPath></defs><g transform="translate(0 4)">
+<path d="M32 57C17 46.5 5 36.6 5 23.2 5 14.6 11.6 8.5 19.2 8.5c5.4 0 9.6 2.9 12.8 7.4 3.2-4.5 7.4-7.4 12.8-7.4C52.4 8.5 59 14.6 59 23.2 59 36.6 47 46.5 32 57z" fill="url(#ar)" clip-path="url(#aL)"/>
+<g transform="translate(0 -4.5)"><path d="M32 57C17 46.5 5 36.6 5 23.2 5 14.6 11.6 8.5 19.2 8.5c5.4 0 9.6 2.9 12.8 7.4 3.2-4.5 7.4-7.4 12.8-7.4C52.4 8.5 59 14.6 59 23.2 59 36.6 47 46.5 32 57z" fill="url(#ag)" clip-path="url(#aR)"/></g>
+<path transform="translate(55 3) scale(.42)" d="M0-10C1.2-3.2 3.2-1.2 10 0 3.2 1.2 1.2 3.2 0 10-1.2 3.2-3.2 1.2-10 0-3.2-1.2-1.2-3.2 0-10z" fill="#FFE08A"/></g></svg>

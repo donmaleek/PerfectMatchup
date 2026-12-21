@@ -1,0 +1,9 @@
+**/node_modules
+**/.expo
+**/dist
+**/uploads
+**/.env
+**/.env.*
+!**/.env.example
+prototype
+.git

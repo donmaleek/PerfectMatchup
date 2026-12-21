@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="n" cx=".5" cy=".42" r=".72"><stop offset="0" stop-color="#5A0E2C"/><stop offset=".55" stop-color="#2A0716"/><stop offset="1" stop-color="#14030B"/></radialGradient>
+<linearGradient id="vr" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FF4D80"/><stop offset=".6" stop-color="#D81B4F"/><stop offset="1" stop-color="#A3103A"/></linearGradient>
+<linearGradient id="vg" x1=".3" y1="1" x2=".7" y2="0"><stop offset="0" stop-color="#FF8A3D"/><stop offset=".55" stop-color="#FFB443"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
+<clipPath id="vL"><rect x="-5" y="-5" width="35.6" height="80"/></clipPath>
+<clipPath id="vR"><rect x="33.4" y="-5" width="40" height="80"/></clipPath></defs><rect width="64" height="64" rx="14" fill="url(#n)"/><g transform="translate(3.84 7.2192) scale(0.88)">
+<path d="M32 57C17 46.5 5 36.6 5 23.2 5 14.6 11.6 8.5 19.2 8.5c5.4 0 9.6 2.9 12.8 7.4 3.2-4.5 7.4-7.4 12.8-7.4C52.4 8.5 59 14.6 59 23.2 59 36.6 47 46.5 32 57z" fill="url(#vr)" clip-path="url(#vL)"/>
+<g transform="translate(0 -4.5)"><path d="M32 57C17 46.5 5 36.6 5 23.2 5 14.6 11.6 8.5 19.2 8.5c5.4 0 9.6 2.9 12.8 7.4 3.2-4.5 7.4-7.4 12.8-7.4C52.4 8.5 59 14.6 59 23.2 59 36.6 47 46.5 32 57z" fill="url(#vg)" clip-path="url(#vR)"/></g>
+</g></svg>

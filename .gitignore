@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*.local
+server/uploads/
+backups/
+app/.expo/
+app/dist/
+server/.devdb/
+
+# logs and OS files
+*.log
+.DS_Store

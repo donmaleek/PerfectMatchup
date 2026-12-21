@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfect Match</title>
+<meta name="claude:search" content="A clickable dating app prototype called Perfect Match, shown in a phone beside a feature guide. Swipe illustrated profiles, like a specific prompt with a comment, answer compatibility questions that update match percentages live, browse daily curated picks, and chat with matches on a 24-hour timer with games and date plans. Raspberry and white design, like a Tinder, Hinge or Bumble style app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--brand:#d81b4f;--brand2:#a3123a;--spark:#ffc83d;
+--bg:light-dark(#ffffff,#14070c);--field:light-dark(#d81b4f,#5c0b23);
+--surf:light-dark(#ffffff,#22121a);--surf2:light-dark(#fff0f3,#2d1822);
+--ink:light-dark(#1d0f15,#fbeff2);--mute:light-dark(#6f5560,#c9aab6);--line:light-dark(#f1d6dd,#3d2533)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);min-height:100%}
+.stage{background:var(--field);display:grid;place-items:center;padding:24px max(16px,4vw)}
+.phone{width:min(100%,400px);height:min(820px,calc(100vh - 48px));min-height:640px;border-radius:44px;background:#0d0508;padding:10px;box-shadow:0 30px 60px rgba(40,0,12,.45),inset 0 0 0 2px #3a1a25}
+.app{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--surf);display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font:700 20px Sora,sans-serif;color:var(--brand)}
+.logo svg{width:26px;height:26px}
+.pill{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--surf2);color:var(--brand)}
+.pill.on{background:var(--spark);color:#3b2600}
+main{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:4px 6px 8px;background:var(--surf)}
+nav button{display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mute);min-height:52px;padding-top:6px;position:relative}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=true]{color:var(--brand);font-weight:700}
+.dot{position:absolute;top:4px;right:calc(50% - 18px);background:var(--brand);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* discover */
+.deck{position:relative;height:calc(100% - 92px);margin:4px 12px 0}
+.card{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#222;box-shadow:0 10px 30px rgba(0,0,0,.18);touch-action:none;user-select:none;transform-origin:50% 110%}
+.card.under{transform:scale(.95) translateY(10px);filter:brightness(.92)}
+.card.fly{transition:transform .3s ease-in}
+.card svg.ph{position:absolute;inset:0;width:100%;height:100%}
+.bars{position:absolute;top:10px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+.bars i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.4)}
+.bars i.on{background:#fff}
+.shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(10,2,6,.88));pointer-events:none}
+.meta{position:absolute;left:16px;right:16px;bottom:16px;color:#fff;z-index:2}
+.meta h2{font-size:30px;display:flex;align-items:center;gap:8px}
+.meta h2 span{font:400 24px "DM Sans",sans-serif}
+.ver{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2f80ff;color:#fff;font-size:13px;flex:none}
+.ver svg{width:14px;height:14px}
+.meta p{margin:4px 0 10px;opacity:.92}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.chip.m{background:var(--spark);color:#3b2600;font-weight:700}
+.info{position:absolute;right:14px;bottom:18px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;font-size:22px}
+.stamp{position:absolute;top:44px;z-index:3;font:700 34px Sora,sans-serif;padding:2px 12px;border:4px solid;border-radius:10px;opacity:0}
+.stamp.l{left:20px;color:#5cff9d;transform:rotate(-14deg)}
+.stamp.n{right:20px;color:#ff5a6e;transform:rotate(14deg)}
+.stamp.s{left:50%;bottom:150px;top:auto;color:var(--spark);transform:translateX(-50%)}
+.acts{display:flex;justify-content:center;align-items:center;gap:14px;height:88px}
+.acts button{display:grid;place-items:center;border-radius:50%;background:var(--surf);box-shadow:0 4px 16px rgba(60,0,20,.16);width:48px;height:48px;font-size:22px}
+.acts .big{width:62px;height:62px;font-size:30px}
+.acts .no{color:#8a6f79}.acts .yes{color:#fff;background:var(--brand)}.acts .sp{color:#c48a00}.acts .rw{color:#d18b00}.acts .bo{color:var(--brand)}
+.acts button:disabled{opacity:.35}
+.acts .sp b{position:absolute;font-size:11px;margin:34px 0 0 34px;background:var(--spark);color:#3b2600;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center}
+.empty{display:grid;place-items:center;text-align:center;height:100%;padding:24px;gap:12px;color:var(--mute)}
+.btn{background:var(--brand);color:#fff;font-weight:700;border-radius:99px;padding:12px 22px;min-height:44px}
+.btn.ghost{background:var(--surf2);color:var(--brand)}
+.btn.sm{padding:8px 14px;min-height:36px;font-size:14px}
+
+/* sections */
+.sec{padding:8px 16px 20px}
+.sec h3{font-size:19px;margin:14px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#333;color:#fff;text-align:left}
+.tile svg.ph{position:absolute;inset:0;width:100%;height:100%}
+.tile.blur svg.ph{filter:blur(14px);transform:scale(1.2)}
+.tile .cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:2}
+.tile .cap b{display:block;font:700 17px Sora,sans-serif}
+.tile .tag{position:absolute;top:10px;left:10px;z-index:2}
+.best{grid-column:1/-1;aspect-ratio:16/10}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surf2);border-radius:16px;padding:12px 14px;margin:6px 0 4px;font-size:14px}
+.banner b{color:var(--brand)}
+
+/* chats */
+.rings{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.ring{flex:none;display:grid;justify-items:center;gap:4px;font-size:13px;scroll-snap-align:start;width:72px}
+.ring .r{width:68px;height:68px;border-radius:50%;padding:3px;display:grid}
+.av{border-radius:50%;overflow:hidden;background:#444;position:relative;display:block}
+.av svg{width:100%;height:100%;display:block}
+.ring .av{border:3px solid var(--surf)}
+.ring small{color:var(--brand);font-weight:700;font-variant-numeric:tabular-nums}
+.conv{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;min-height:64px}
+.conv .av{width:52px;height:52px;flex:none}
+.conv div{flex:1}
+.conv b{display:block}
+.conv span{color:var(--mute);font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv em{font-style:normal;font-size:12px;font-weight:700;color:var(--brand)}
+.chat{display:flex;flex-direction:column;height:100%}
+.chead{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.chead .av{width:40px;height:40px}
+.chead div{flex:1}
+.chead b{display:flex;gap:6px;align-items:center}
+.chead small{color:var(--mute);font-size:13px}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:var(--brand);flex:none}
+.ib.on{background:var(--surf2)}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.mg{max-width:80%;padding:9px 13px;border-radius:18px;font-size:15px;background:var(--surf2);align-self:flex-start;border-bottom-left-radius:6px;overflow-wrap:anywhere}
+.mg.me{align-self:flex-end;background:var(--brand);color:#fff;border-radius:18px;border-bottom-right-radius:6px}
+.mg q{display:block;font-size:13px;opacity:.85;border-left:3px solid currentColor;padding-left:8px;margin-bottom:6px;quotes:none}
+.card2{align-self:stretch;border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:14px;background:var(--surf)}
+.card2 h4{margin:0 0 6px;font:700 15px Sora,sans-serif;color:var(--brand)}
+.card2 .row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.card2 .ok{color:var(--brand);font-weight:700}
+.typing{align-self:flex-start;color:var(--mute);font-size:13px}
+.opening{background:var(--surf2);border-radius:18px;padding:14px;text-align:center}
+.opening b{display:block;font:700 17px Sora,sans-serif;margin:4px 0}
+.ices{display:flex;gap:8px;overflow-x:auto;padding:0 12px 8px}
+.ices button{flex:none;font-size:13px;border:1px solid var(--line);border-radius:99px;padding:8px 12px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.comp{display:flex;align-items:center;gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line)}
+.comp input{flex:1;font-size:16px;border:1px solid var(--line);background:var(--surf2);border-radius:99px;padding:10px 14px;min-height:44px;color:var(--ink)}
+.send{background:var(--brand);color:#fff}
+
+/* vibe + profile */
+.q{border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+.q h4{margin:0 0 8px;font:600 16px Sora,sans-serif}
+.q label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{font-size:14px;padding:8px 12px;border-radius:99px;border:1px solid var(--line);min-height:40px}
+.opts button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.opts.acc button[aria-pressed=true]{background:var(--surf2);color:var(--brand);border-color:var(--brand)}
+.meter{height:8px;border-radius:4px;background:var(--surf2);overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .4s}
+.lead{display:flex;align-items:center;gap:12px;background:var(--surf2);border-radius:18px;padding:12px}
+.lead .av{width:48px;height:48px;flex:none}
+.lead b{font:700 26px Sora,sans-serif;color:var(--brand);margin-left:auto}
+.me{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 0}
+.me .av{width:110px;height:110px;border:4px solid var(--brand)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set div{flex:1}.set small{display:block;color:var(--mute);font-size:13px}
+.sw{width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw[aria-checked=true]{background:var(--brand)}.sw[aria-checked=true]::after{left:25px}
+.seg{display:flex;background:var(--surf2);border-radius:99px;padding:3px}
+.seg button{flex:1;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:700;color:var(--mute);min-height:38px}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+textarea,.txt{width:100%;font:16px/1.4 "DM Sans",sans-serif;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surf2);color:var(--ink);resize:vertical}
+
+/* overlays */
+.ov{position:absolute;inset:0;z-index:20;display:none}
+.ov.show{display:block}
+.sheet{position:absolute;inset:0;background:var(--surf);overflow-y:auto;animation:up .25s ease-out}
+.sheet .hero{position:relative;aspect-ratio:3/4}
+.sheet .hero svg{width:100%;height:100%;display:block}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;font-size:22px}
+.pr{position:relative;margin:12px 16px;border-radius:18px;background:var(--surf2);padding:16px 56px 16px 16px}
+.pr small{color:var(--mute);font-size:13px;font-weight:700}
+.pr p{margin:4px 0 0;font:600 19px/1.3 Sora,sans-serif}
+.heart{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:var(--surf);color:var(--brand);display:grid;place-items:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ph2{position:relative;margin:12px 16px;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.ph2 svg{width:100%;height:100%;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 16px}
+.facts span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--surf2)}
+.sheetbar{position:sticky;bottom:0;display:flex;justify-content:center;gap:16px;padding:12px;background:linear-gradient(transparent,var(--surf) 40%)}
+.modal{position:absolute;inset:auto 0 0 0;background:var(--surf);border-radius:26px 26px 0 0;padding:18px 16px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .25s ease-out}
+.dim{position:absolute;inset:0;background:rgba(20,4,10,.55)}
+.modal h3{font-size:20px;margin-bottom:8px}
+.modal .quote{background:var(--surf2);border-radius:14px;padding:12px;margin-bottom:10px}
+.modal .quote small{color:var(--mute)}
+.modal .quote p{margin:2px 0 0;font:600 16px Sora,sans-serif}
+.mrow{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.match{position:absolute;inset:0;background:linear-gradient(160deg,#d81b4f,#7a0d2c);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden}
+.match h2{font-size:40px;margin-bottom:6px}
+.pair{display:flex;justify-content:center;margin:22px 0 14px}
+.pair .av{width:120px;height:120px;border:4px solid #fff}
+.pair .av:first-child{transform:rotate(-8deg) translateX(12px)}
+.pair .av:last-child{transform:rotate(8deg) translateX(-12px)}
+.match .pct{display:inline-block;background:var(--spark);color:#3b2600;font-weight:700;border-radius:99px;padding:6px 14px;margin:6px 0 14px}
+.match .om{background:rgba(255,255,255,.14);border-radius:16px;padding:12px;margin:0 0 16px;font-size:15px}
+.match .btn{background:#fff;color:var(--brand);width:100%;margin-top:8px}
+.match .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.hrt{position:absolute;bottom:-40px;color:rgba(255,255,255,.5);font-size:26px;animation:rise 3s linear infinite}
+.vid{position:absolute;inset:0;background:#0d0508;color:#fff;display:grid;grid-template-rows:1fr auto;place-items:center}
+.vid .av{width:160px;height:160px}
+.vid .self{position:absolute;top:16px;right:16px;width:90px;height:130px;border-radius:14px;background:#3a2230;display:grid;place-items:center;font-size:13px}
+.vid .end{background:#e5323b;color:#fff;width:64px;height:64px;border-radius:50%;margin-bottom:30px;display:grid;place-items:center;font-size:26px}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:#1d0f15;color:#fff;font-size:14px;padding:10px 16px;border-radius:14px;width:max-content;max-width:88%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+.boost{color:var(--brand);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes rise{to{transform:translateY(-900px) rotate(40deg);opacity:0}}
+@keyframes pop{50%{transform:scale(1.25)}}
+.pop{animation:pop .35s}
+
+/* guide */
+.guide{padding:clamp(24px,4vw,56px) max(16px,4vw)}
+.guide h1{font-size:clamp(34px,5vw,52px);color:var(--brand)}
+.guide>p{font-size:17px;max-width:62ch;color:var(--mute);margin:12px 0 22px}
+.apps{display:grid;gap:14px}
+.ap{border-top:1px solid var(--line);padding-top:14px}
+.ap h2{font-size:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ap h2 small{font:400 14px "DM Sans",sans-serif;color:var(--mute)}
+.ap ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ap li{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ap li button{flex:none;font-size:14px;font-weight:700;color:var(--brand);padding:8px 12px;border-radius:99px;background:var(--surf2);min-height:40px}
+.ap.og h2{color:var(--brand)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.flash{animation:pop .5s 2}
+
+@media(min-width:980px){
+ .wrap{grid-template-columns:minmax(440px,1fr) minmax(0,1.1fr);height:100%}
+ .stage{position:sticky;top:0;height:100vh}
+ .guide{overflow-y:auto;height:100vh}
+}
+@media(max-width:520px){
+ .stage{padding:0}
+ .phone{width:100%;height:100vh;height:100dvh;min-height:600px;border-radius:0;padding:0;box-shadow:none}
+ .app{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gBeach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a8b"/><stop offset="1" stop-color="#ffd3a5"/></linearGradient>
+<linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c7da0"/><stop offset="1" stop-color="#61a5c2"/></linearGradient>
+<linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d5c"/><stop offset="1" stop-color="#c06c84"/></linearGradient>
+<linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5fc"/><stop offset="1" stop-color="#e0f0ff"/></linearGradient>
+<linearGradient id="gCafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e3a24"/><stop offset="1" stop-color="#9a6a45"/></linearGradient>
+<linearGradient id="gStage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d2b"/><stop offset="1" stop-color="#3d1440"/></linearGradient>
+<radialGradient id="gLamp"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<div class="wrap">
+ <section class="stage" aria-label="Perfect Match app">
+  <div class="phone">
+   <div class="app" id="app">
+    <header class="top">
+     <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C9 23 3 18 3 11.5 3 7.4 6.2 4.5 9.8 4.5c2.6 0 4.6 1.4 6.2 3.6 1.6-2.2 3.6-3.6 6.2-3.6 3.6 0 6.8 2.9 6.8 7 0 6.5-6 11.5-13 16.5z" fill="#d81b4f"/><path d="M11 15.5l3.5 3.5L21.5 12" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>perfect match</div>
+     <div id="topR"></div>
+    </header>
+    <main id="view"></main>
+    <nav id="nav"></nav>
+    <div class="ov" id="ov"></div>
+    <div class="toast" id="toast" role="status"></div>
+   </div>
+  </div>
+ </section>
+
+ <aside class="guide">
+  <h1>Perfect Match</h1>
+  <p>The best features of five top dating apps, built into one app, plus a few of our own. Every feature below works in the phone. Tap a feature to open it.</p>
+  <div class="apps" id="apps"></div>
+  <p class="note">The profiles, photos and chats are sample content made up for this prototype. Matches, replies and video calls are simulated.</p>
+ </aside>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=3600e3;
+
+/* ---------- icons ---------- */
+const IC={
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+heartF:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor" stroke="none"/>',
+undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/>',
+flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+chat:'<path d="M5 18l-1 3 4-2h9a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7"/>',
+vibe:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+info:'<path d="M12 16V8M8 12l4-4 4 4"/>',
+send:'<path d="M4 12l16-8-6 16-2-7z"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+clock:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+/* ---------- illustrated photos ---------- */
+const SC={
+beach:`<rect width="300" height="400" fill="url(#gBeach)"/><circle cx="222" cy="120" r="38" fill="#fff1c9"/><rect y="228" width="300" height="72" fill="url(#gSea)"/><path d="M0 236h300" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M0 292Q150 268 300 296V400H0z" fill="#f2cf98"/><path d="M0 330Q150 312 300 336V400H0z" fill="#e8bd80"/>`,
+city:`<rect width="300" height="400" fill="url(#gDusk)"/><g fill="#231c3a"><rect x="0" y="170" width="54" height="230"/><rect x="60" y="120" width="46" height="280"/><rect x="200" y="140" width="50" height="260"/><rect x="254" y="190" width="46" height="210"/></g><g fill="#ffd27a" opacity=".8"><rect x="12" y="190" width="8" height="10"/><rect x="30" y="220" width="8" height="10"/><rect x="72" y="140" width="8" height="10"/><rect x="88" y="180" width="8" height="10"/><rect x="214" y="160" width="8" height="10"/><rect x="232" y="200" width="8" height="10"/><rect x="266" y="210" width="8" height="10"/></g>`,
+mountain:`<rect width="300" height="400" fill="url(#gDay)"/><path d="M-20 270L70 130l80 110 60-80 110 120V400H-20z" fill="#a9bedb"/><path d="M70 130l22 32-14 6-8-10-10 12-12-6z" fill="#fff"/><path d="M-20 320L90 210l90 90 60-50 80 70V400H-20z" fill="#5f7fa8"/><path d="M-20 360Q150 330 320 365V400H-20z" fill="#40618c"/>`,
+cafe:`<rect width="300" height="400" fill="url(#gCafe)"/><rect x="30" y="50" width="140" height="170" rx="6" fill="url(#gDay)"/><path d="M100 50v170M30 135h140" stroke="#5e3a24" stroke-width="8"/><rect x="30" y="50" width="140" height="170" rx="6" fill="none" stroke="#4a2c1a" stroke-width="8"/><circle cx="240" cy="90" r="70" fill="url(#gLamp)"/><path d="M240 0v60" stroke="#2a1a10" stroke-width="3"/><path d="M220 60h40l-8 22h-24z" fill="#2a1a10"/><rect y="340" width="300" height="60" fill="#3b2416"/><rect y="336" width="300" height="8" fill="#5a3826"/>`,
+concert:`<rect width="300" height="400" fill="url(#gStage)"/><path d="M40 0l60 0-50 400H-40z" fill="#ff4f8b" opacity=".28"/><path d="M200 0h60l80 400H180z" fill="#ffd23f" opacity=".22"/><path d="M130 0h40l30 400H100z" fill="#7cd6ff" opacity=".18"/><g fill="#0b0612"><circle cx="20" cy="390" r="26"/><circle cx="70" cy="384" r="22"/><circle cx="230" cy="386" r="24"/><circle cx="280" cy="392" r="22"/></g>`,
+park:`<rect width="300" height="400" fill="url(#gDay)"/><path d="M-20 300Q80 240 180 290T320 280V400H-20z" fill="#8cc47a"/><path d="M-20 340Q120 300 320 340V400H-20z" fill="#5f9e52"/><rect x="236" y="200" width="10" height="90" fill="#6b4a2e"/><circle cx="241" cy="190" r="40" fill="#3f7d3a"/><circle cx="226" cy="176" r="18" fill="#5a9e4f"/><rect x="40" y="230" width="8" height="70" fill="#6b4a2e"/><circle cx="44" cy="220" r="30" fill="#3f7d3a"/>`
+};
+function hairBack(p){return p.hs==='long'?`<path d="M98 206C94 150 120 134 150 134c31 0 56 16 52 72l8 98c-20 12-100 12-120 0z" fill="${p.h}"/>`:''}
+function hairFront(p){
+ const cap=`<path d="M104 202C100 150 126 138 150 138c26 0 52 12 46 64-4-22-20-36-46-36-24 0-40 12-46 36z" fill="${p.h}"/>`;
+ if(p.hs==='curly'){let s='';for(let a=0;a<11;a++){const t=Math.PI*(1.05+a*.09);s+=`<circle cx="${150+50*Math.cos(t)}" cy="${200+56*Math.sin(t)}" r="17" fill="${p.h}"/>`}return s}
+ if(p.hs==='bun')return cap+`<circle cx="150" cy="128" r="22" fill="${p.h}"/>`;
+ if(p.hs==='long')return `<path d="M106 196c4-36 24-50 44-50 22 0 42 14 44 50-14-22-30-28-44-28-16 0-32 8-44 28z" fill="${p.h}"/>`;
+ return cap;
+}
+function person(p){return `${hairBack(p)}<rect x="134" y="236" width="32" height="64" rx="10" fill="${p.s}"/><rect x="134" y="250" width="32" height="18" fill="#000" opacity=".12"/><path d="M58 400C58 318 100 290 150 290s92 28 92 110z" fill="${p.c}"/><path d="M150 290c50 0 92 28 92 110h-30c0-60-26-104-62-110z" fill="#000" opacity=".12"/><ellipse cx="150" cy="204" rx="44" ry="52" fill="${p.s}"/><path d="M160 154c30 8 38 40 34 60-4 22-18 38-36 42 18-14 26-58 2-102z" fill="#000" opacity=".1"/><circle cx="128" cy="222" r="7" fill="#ff7a8a" opacity=".3"/><circle cx="172" cy="222" r="7" fill="#ff7a8a" opacity=".3"/>${hairFront(p)}`}
+function photo(p,i=0){
+ const k=p.ph[i%p.ph.length],sc=[1,.74,.6][i%3],ox=[0,-46,52][i%3];
+ return `<svg class="ph" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[k]}<g transform="translate(${150-150*sc+ox} ${400-400*sc})scale(${sc})">${person(p)}</g></svg>`;
+}
+const av=(p,sz)=>`<span class="av" style="width:${sz}px;height:${sz}px">${photo(p,0).replace('class="ph"','')}</span>`;
+
+/* ---------- data (sample) ---------- */
+const Q=[
+['Your ideal Friday night?',['Out dancing','Dinner for two','Couch and a film','Depends on the week']],
+['Do you want kids someday?',['Yes','No','Open to it']],
+['How tidy are you?',['Spotless','Lived-in','Chaos with a system']],
+['How much does faith shape your life?',['A lot','Somewhat','Not really']],
+['Your texting style?',['All day','A few check-ins','Just call me']],
+['How often do you travel?',['Every chance I get','Once or twice a year','I love being home']],
+['Morning person or night owl?',['Early bird','Night owl']],
+['Pets?',['Love them','Allergic','Maybe one day']]
+];
+const P=[
+{id:1,n:'Amara',a:27,job:'Pediatric nurse',km:3,ver:1,h:'#2b1a12',s:'#8d5a3b',c:'#ff8a5b',hs:'curly',ph:['beach','cafe','concert'],tags:['Dancing','Travel','Brunch'],likes:1,ans:[0,0,1,1,1,0,1,0],
+ pr:[['My simple pleasures','Sunday market mangoes and a long walk with no destination.'],['I go crazy for','Live drums. Any genre, any venue.'],['Together we could','Find the best jollof in the city and argue about it.']],open:'What song gets you on the dance floor every time?'},
+{id:2,n:'Leo',a:30,job:'Architect',km:5,ver:1,h:'#3a2a1a',s:'#e0b48f',c:'#2f5d8a',hs:'short',ph:['city','mountain','cafe'],tags:['Hiking','Design','Coffee'],likes:1,ans:[1,2,0,2,1,1,0,0],
+ pr:[['A shower thought I recently had','Every city has one bench with the perfect view. I am collecting them.'],['Green flags I look for','You ask the waiter their name.'],['My most irrational fear','Running out of phone battery on a hike.']],open:'Mountains or ocean, and why?'},
+{id:3,n:'Sofia',a:26,job:'Product designer',km:2,ver:0,h:'#6b3e1f',s:'#f1c8a5',c:'#e2b93b',hs:'long',ph:['park','city','beach'],tags:['Pilates','Films','Ceramics'],likes:0,ans:[1,2,1,2,0,0,0,0],
+ pr:[['I geek out on','Typography on restaurant menus.'],['The key to my heart is','Remembering how I take my coffee.'],['We will get along if','You are a little competitive at board games.']],open:'Best film you watched this year?'},
+{id:4,n:'Malik',a:29,job:'Chef',km:7,ver:1,h:'#141010',s:'#6e4630',c:'#c2453d',hs:'short',ph:['cafe','concert','city'],tags:['Cooking','Jazz','Football'],likes:1,ans:[1,0,1,0,2,1,1,0],
+ pr:[['I will cook you','Suya-spiced ribs and a mango sorbet.'],['Typical Sunday','Market at 7, nap at 2, friends over at 6.'],['I am looking for','Someone who laughs with their whole body.']],open:'What is the best thing you ate this month?'},
+{id:5,n:'Hana',a:28,job:'Data scientist',km:4,ver:1,h:'#151515',s:'#f3d2b3',c:'#5b8c85',hs:'bun',ph:['mountain','park','cafe'],tags:['Climbing','Sci-fi','Tea'],likes:1,ans:[2,2,0,2,1,0,0,2],
+ pr:[['A life goal of mine','Climb on every continent. Four down.'],['Two truths and a lie','I have met an astronaut, I hate chocolate, I speak three languages.'],['Dating me is like','A good playlist: surprising, then familiar.']],open:'Two truths and a lie. Go.'},
+{id:6,n:'Daniel',a:31,job:'High school teacher',km:6,ver:0,h:'#7a5230',s:'#d9a37c',c:'#3e7d4f',hs:'curly',ph:['park','beach','city'],tags:['Running','Books','Board games'],likes:0,ans:[2,0,1,1,1,1,0,0],
+ pr:[['My love language','Making you a perfect cup of tea without asking.'],['Biggest risk I have taken','Moving countries with one suitcase.'],['Change my mind about','Pineapple on pizza. I am undecided.']],open:'What book would you hand a stranger?'},
+{id:7,n:'Zoe',a:25,job:'Music producer',km:1,ver:1,h:'#c0392b',s:'#f5d0b5',c:'#22223b',hs:'long',ph:['concert','city','beach'],tags:['Vinyl','Festivals','Skating'],likes:1,ans:[0,2,2,2,0,0,1,0],
+ pr:[['I am convinced that','Every good night ends at a 24-hour diner.'],['Unusual skills','I can name a song in four notes.'],['Let us debate','Best decade for music.']],open:'Give me your three desert island albums.'},
+{id:8,n:'Kwame',a:32,job:'Civil engineer',km:8,ver:1,h:'#101010',s:'#5a3a26',c:'#e07a2f',hs:'short',ph:['mountain','city','park'],tags:['Cycling','Podcasts','Afrobeats'],likes:1,ans:[1,0,0,0,2,1,0,0],
+ pr:[['I am weirdly attracted to','People who read the instructions.'],['My golden rule','Leave every place a little better than you found it.'],['Ideal first date','Street food crawl, then a rooftop.']],open:'Where would you take me on a first date in this city?'}
+];
+const LIKED=[
+{id:11,n:'Ines',a:27,job:'Lawyer',km:3,ver:1,h:'#2a1a10',s:'#e8b892',c:'#8e3b5e',hs:'long',ph:['city','cafe'],tags:['Wine','Tennis'],likes:1,ans:[1,2,0,1,1,0,0,0],pr:[['I want someone who','Picks a restaurant without asking me first.']],open:'Best restaurant you have been to?'},
+{id:12,n:'Theo',a:29,job:'Photographer',km:2,ver:1,h:'#a0703a',s:'#f2cba8',c:'#36454f',hs:'curly',ph:['beach','mountain'],tags:['Film cameras','Surfing'],likes:1,ans:[0,2,2,2,1,0,1,0],pr:[['Last great trip','Two weeks along the coast with a film camera.']],open:'Sunrise or sunset?'},
+{id:13,n:'Nia',a:26,job:'Marketing lead',km:5,ver:0,h:'#1a1010',s:'#7a4a30',c:'#f2a541',hs:'bun',ph:['concert','park'],tags:['Karaoke','Yoga'],likes:1,ans:[0,0,1,0,0,0,1,0],pr:[['My karaoke song','Anything with a key change.']],open:'Your go-to karaoke song?'},
+{id:14,n:'Sam',a:30,job:'Nurse practitioner',km:4,ver:1,h:'#4a3020',s:'#c68e64',c:'#4f6d7a',hs:'short',ph:['park','cafe'],tags:['Dogs','Baking'],likes:1,ans:[2,0,1,1,1,1,0,0],pr:[['My dog and I','Are a package deal. He is very charming.']],open:'Dog person or cat person?'},
+{id:15,n:'Priya',a:28,job:'Doctor',km:3,ver:1,h:'#1b1210',s:'#b07a55',c:'#2a9d8f',hs:'long',ph:['beach','city'],tags:['Salsa','Travel'],likes:1,ans:[0,0,1,1,1,0,0,0],pr:[['The way to win me over','Plan a surprise, even a tiny one.']],open:'What is the best surprise you have ever planned?'},
+{id:16,n:'Marcus',a:31,job:'Startup founder',km:6,ver:1,h:'#0f0b0a',s:'#4e3121',c:'#f4a261',hs:'short',ph:['city','mountain'],tags:['Running','Jazz'],likes:1,ans:[1,0,0,1,1,1,0,0],pr:[['I am known for','Knowing a good spot in every neighbourhood.']],open:'What is your favourite neighbourhood and why?'},
+{id:17,n:'Elena',a:27,job:'Vet',km:2,ver:0,h:'#8a5a2b',s:'#f0c9a6',c:'#9b5de5',hs:'bun',ph:['park','cafe'],tags:['Animals','Gardening'],likes:1,ans:[3,0,1,2,1,1,0,0],pr:[['My happy place','A greenhouse on a rainy day.']],open:'What would you name a three-legged cat?'},
+{id:18,n:'Jay',a:29,job:'Software engineer',km:5,ver:1,h:'#2b1d12',s:'#d8a47f',c:'#3d405b',hs:'curly',ph:['concert','park'],tags:['Gigs','Gaming'],likes:1,ans:[0,2,2,2,0,0,1,0],pr:[['Best concert of my life','Front row, lost my voice, no regrets.']],open:'Best concert you have ever been to?'}
+];
+const ALL=[...P,...LIKED];
+const byId=id=>ALL.find(p=>p.id===id);
+// each profile accepts its own answer plus nearby answers, and cares more about two questions
+ALL.forEach(p=>{p.acc=p.ans.map((a,q)=>Q[q][1].map((_,o)=>o).filter(o=>o===a||(q*2+p.id+o)%4===0));p.imp=p.ans.map((_,q)=>(q+p.id)%4===0?50:10)});
+
+const REPLIES=['Haha okay, I like you already.','That is honestly the best answer I have heard on here.','Stop, that is so me. What else?','Okay you have my attention. Tell me more.','Ha! Fair. My turn to ask something?','I was hoping you would message first.'];
+const IDEAS=[['Street food crawl','Three stalls, one rule: you order for me.'],['Pottery class','Make something terrible together.'],['Sunset rooftop drinks','Low stakes, great view.'],['Morning market and coffee','Early start, best pastries.'],['Live music night','Small venue, loud band.'],['Climbing gym','Belay each other, then dumplings.']];
+const TOT=[['Beach','Mountains'],['Coffee','Tea'],['Plan everything','Go with the flow'],['Big party','Small dinner'],['Sunrise','Sunset']];
+
+/* ---------- state ---------- */
+const now=Date.now();
+function fresh(){return{
+ tab:'discover',deck:[1,2,3,4,5,6,7,8],ph:0,hist:[],sparks:3,boost:0,reveals:3,revealed:[],picksPassed:[],liked:[],chat:null,game:null,
+ me:{name:'Jordan',ver:false,mode:'date',incog:false,bio:'Weekend hiker, weekday cook. Looking for someone to try new places with.',opening:'What would your perfect Saturday look like?',
+  ans:[1,0,null,1,1,0,null,null],acc:[[1,3],[0,2],[0,1],[0,1],[1],[0,1],[0,1],[0,2]],imp:[10,50,10,10,10,10,10,10],metFb:[]},
+ matches:[
+  {id:12,exp:now+3.2*H,msgs:[],seen:0},
+  {id:13,exp:now+19*H,msgs:[],seen:0},
+  {id:11,exp:0,seen:1,msgs:[{f:'me',k:'cmt',q:'I want someone who',t:'Picks a restaurant without asking me first. Challenge accepted: there is a tiny ramen place you need to try.'},{f:'them',t:'Okay, bold. I like bold. Where is it?'},{f:'me',t:'Ten minutes from the river. Friday?'},{f:'them',t:'Friday works. Pick me up a recommendation for dessert too.'}]},
+  {id:14,exp:0,seen:1,msgs:[{f:'them',t:'Your opening move got me. My perfect Saturday: dog park at 8, bakery at 9, nap by noon.'},{f:'me',t:'That nap is non-negotiable. What does your dog think of strangers?'},{f:'them',t:'He loves everyone. I am the picky one.'},{f:'me',k:'plan',idea:'Morning market and coffee',st:'yes'}]}
+ ]}}
+let S;
+
+/* ---------- compatibility (OkCupid-style) ---------- */
+function compat(p){
+ const m=S.me;let a=0,ap=0,b=0,bp=0,n=0;
+ Q.forEach((_,q)=>{if(m.ans[q]==null)return;n++;
+  ap+=m.imp[q];if(m.acc[q].includes(p.ans[q]))a+=m.imp[q];
+  bp+=p.imp[q];if(p.acc[q].includes(m.ans[q]))b+=p.imp[q];});
+ if(!n)return null;
+ return Math.round(Math.sqrt((a/ap)*(b/bp))*100);
+}
+
+/* ---------- helpers ---------- */
+let tt;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2200)}
+const fmt=ms=>{ms=Math.max(0,ms);const h=Math.floor(ms/H),m=Math.floor(ms%H/6e4),s=Math.floor(ms%6e4/1e3);return h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}:${String(s).padStart(2,'0')}`};
+const match=id=>S.matches.find(m=>m.id===id);
+const save=()=>{try{localStorage.setItem('pm-state',JSON.stringify(S))}catch(e){}};
+function nextNoon(){const d=new Date();d.setHours(12,0,0,0);if(d<=new Date())d.setDate(d.getDate()+1);return d.getTime()}
+
+/* ---------- rendering ---------- */
+const TABS=[['discover','flame','Discover'],['picks','grid','Picks'],['chats','chat','Chats'],['vibe','vibe','Vibe'],['profile','user','Profile']];
+function render(){
+ const unread=S.matches.filter(m=>!m.seen).length;
+ $('#nav').innerHTML=TABS.map(([k,i,l])=>`<button data-act="tab:${k}" aria-current="${S.tab===k}">${ic(i)}${l}${k==='chats'&&unread?`<span class="dot">${unread}</span>`:''}${k==='picks'&&LIKED.length-S.revealed.length>0?`<span class="dot">${LIKED.filter(p=>!match(p.id)).length}</span>`:''}</button>`).join('');
+ const b=S.boost>Date.now();
+ $('#topR').innerHTML=S.tab==='discover'?(b?`<span class="boost" data-boost>Boosted ${fmt(S.boost-Date.now())}</span>`:`<span class="pill">${S.me.mode==='date'?'Dating':'Friends'}</span>`):(S.me.incog?'<span class="pill">Incognito</span>':'');
+ const v=$('#view');
+ v.innerHTML=({discover:vDiscover,picks:vPicks,chats:vChats,vibe:vVibe,profile:vProfile})[S.tab]();
+ if(S.tab==='discover')bindDeck();
+ if(S.tab==='chats'&&S.chat){const m=$('.msgs');if(m)m.scrollTop=m.scrollHeight}
+ save();
+}
+
+function cardHTML(p,top){
+ const c=compat(p),ph=top?S.ph:0;
+ return `<div class="card${top?' top':' under'}" data-id="${p.id}">
+ ${photo(p,ph)}<div class="bars">${p.ph.map((_,i)=>`<i class="${i===ph?'on':''}"></i>`).join('')}</div>
+ <div class="stamp l">LIKE</div><div class="stamp n">NOPE</div><div class="stamp s">SPARK</div>
+ <div class="shade"></div>
+ <div class="meta"><h2>${p.n} <span>${p.a}</span>${p.ver?`<span class="ver" title="Photo verified">${ic('check')}</span>`:''}</h2>
+ <p>${ph===1?`"${p.pr[0][1]}"`:ph===2?`${p.tags.join(' · ')}`:`${p.job} · ${p.km} km away`}</p>
+ <div class="chips">${c!=null?`<span class="chip m">${c}% match</span>`:''}${p.tags.slice(0,2).map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+ ${top?`<button class="info" data-act="pinfo:${p.id}" aria-label="Open ${p.n}'s full profile">${ic('info')}</button>`:''}
+ </div>`;
+}
+function vDiscover(){
+ if(!S.deck.length)return `<div class="empty"><div><h3>You have seen everyone nearby</h3><p>New people join every hour. Widen your search, or check your picks.</p></div><button class="btn" data-act="widen">Show people I passed</button><button class="btn ghost" data-act="tab:picks">See today's picks</button></div>`;
+ const ids=S.deck.slice(0,2).reverse();
+ return `<div class="deck" id="deck">${ids.map(id=>cardHTML(byId(id),id===S.deck[0])).join('')}</div>
+ <div class="acts">
+  <button class="rw" data-act="rewind" aria-label="Rewind last swipe" ${S.hist.length?'':'disabled'}>${ic('undo')}</button>
+  <button class="big no" data-act="nope" aria-label="Pass">${ic('x')}</button>
+  <button class="sp" data-act="spark" aria-label="Send a Spark (super like)" style="position:relative">${ic('star')}<b>${S.sparks}</b></button>
+  <button class="big yes" data-act="like" aria-label="Like">${ic('heartF')}</button>
+  <button class="bo" data-act="boost" aria-label="Boost your profile">${ic('bolt')}</button>
+ </div>`;
+}
+
+function tile(p,extra,cls=''){return `<button class="tile ${cls}" data-act="pinfo:${p.id}">${photo(p,0)}<div class="shade"></div>${extra}</button>`}
+function vPicks(){
+ const pool=P.filter(p=>!S.picksPassed.includes(p.id)&&!match(p.id)).map(p=>[p,compat(p)??0]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const lk=LIKED.filter(p=>!match(p.id));
+ return `<div class="sec">
+ <h3>Liked you</h3><p class="sub">${lk.length?`${lk.length} people already like you. You have ${S.reveals} free reveals today.`:'You have matched with everyone who liked you.'}</p>
+ <div class="grid2">${lk.map(p=>S.revealed.includes(p.id)
+   ?tile(p,`<div class="cap"><b>${p.n}, ${p.a}</b><span class="chip m">Likes you</span></div>`)
+   :`<button class="tile blur" data-act="reveal:${p.id}" aria-label="Reveal who liked you">${photo(p,0)}<div class="shade"></div><div class="cap"><b>Someone</b><span class="chip">Tap to reveal</span></div></button>`).join('')}</div>
+ <h3>Today's picks</h3><p class="sub">Five people chosen for you each day, ranked by your answers.</p>
+ <div class="banner"><span>Next picks arrive in</span><b data-noon>${fmt(nextNoon()-Date.now())}</b></div>
+ <div class="grid2" style="margin-top:10px">${pool.map(([p,c],i)=>tile(p,`${i===0?'<span class="tag chip m">Most compatible</span>':''}<div class="cap"><b>${p.n}, ${p.a}</b><span class="chip">${c}% match</span></div>`,i===0?'best':'')).join('')}</div>
+ </div>`;
+}
+
+function vChats(){
+ if(S.chat)return vChat(match(S.chat));
+ const fresh=S.matches.filter(m=>!m.msgs.length),conv=S.matches.filter(m=>m.msgs.length);
+ return `<div class="sec">
+ <h3>New matches</h3><p class="sub">${S.me.mode==='date'?'Say hi within 24 hours or the match expires.':'Make a move within 24 hours.'}</p>
+ <div class="rings">${fresh.length?fresh.map(m=>{const p=byId(m.id),f=Math.max(0,(m.exp-Date.now())/(24*H));return `<button class="ring" data-act="chat:${m.id}"><span class="r" style="background:conic-gradient(var(--brand) ${f*360}deg,var(--line) 0)">${av(p,56)}</span>${p.n}<small data-exp="${m.exp}">${fmt(m.exp-Date.now())}</small></button>`}).join(''):'<p class="sub">No new matches yet. Keep swiping.</p>'}</div>
+ <h3>Messages</h3>
+ ${conv.map(m=>{const p=byId(m.id),l=m.msgs[m.msgs.length-1];const t=l.k==='plan'?`Date plan: ${l.idea}`:l.k==='game'?'This or That result':l.t;
+  return `<button class="conv" data-act="chat:${m.id}">${av(p,52)}<div><b>${p.n}</b><span>${l.f==='me'?'You: ':''}${esc(t)}</span></div>${l.f==='them'&&!m.seen?'<em>Your turn</em>':''}</button>`}).join('')||'<p class="sub">Your conversations will show up here.</p>'}
+ </div>`;
+}
+function msgHTML(m,p){
+ if(m.k==='cmt')return `<div class="mg ${m.f==='me'?'me':''}"><q>${esc(m.q)}</q>${esc(m.t)}</div>`;
+ if(m.k==='game')return `<div class="card2"><h4>This or That: you agree on ${m.agree} of ${m.items.length}</h4>${m.items.map(([a,b,c])=>`<div class="row"><span>${a===b?`<span class="ok">Both ${esc(a)}</span>`:`You ${esc(a)}, ${p.n} ${esc(b)}`}</span></div>`).join('')}</div>`;
+ if(m.k==='plan')return `<div class="card2"><h4>${ic('cal')} Date idea: ${esc(m.idea)}</h4><div class="row"><span>${m.st==='yes'?`<span class="ok">${p.n} said yes</span>`:`Waiting for ${p.n}`}</span>${m.st==='yes'?`<button class="btn sm ghost" data-act="safe">${ic('shield')} Share plan</button>`:''}</div></div>`;
+ return `<div class="mg ${m.f==='me'?'me':''}">${esc(m.t)}</div>`;
+}
+function vChat(m){
+ const p=byId(m.id),c=compat(p);m.seen=1;
+ const ice=[`${p.pr[0][1].split(/[.:]/)[0]}? Tell me more.`,`${p.tags[0]} fan too? What got you into it?`,`Okay ${p.n}, ${p.open.charAt(0).toLowerCase()+p.open.slice(1)}`];
+ return `<div class="chat">
+ <div class="chead"><button class="ib" data-act="back" aria-label="Back to chats">${ic('back')}</button><button data-act="pinfo:${p.id}" style="display:contents">${av(p,40)}</button>
+  <div><b>${p.n}${p.ver?`<span class="ver">${ic('check')}</span>`:''}</b><small>${c!=null?c+'% match · ':''}${m.msgs.length?'Active now':m.exp?`<span data-exp="${m.exp}">${fmt(m.exp-Date.now())}</span> left to say hi`:''}</small></div>
+  <button class="ib" data-act="video" aria-label="Start a video date">${ic('video')}</button><button class="ib" data-act="safe" aria-label="Safety tools">${ic('shield')}</button></div>
+ <div class="msgs">
+  ${m.msgs.length?'':`<div class="opening">${av(p,64)}<small>${p.n}'s opening move</small><b>${esc(p.open)}</b><span class="sub">Answer it to start the chat.</span>${m.exp&&!m.ext?`<p><button class="btn sm ghost" data-act="extend:${m.id}">${ic('clock')} Extend 24 hours</button></p>`:''}</div>`}
+  ${m.msgs.map(x=>msgHTML(x,p)).join('')}
+  ${S.game&&S.game.id===m.id?gameHTML(p):''}
+  <div id="typing"></div>
+ </div>
+ <div class="ices">${ice.map((t,i)=>`<button data-act="ice:${i}">${esc(t)}</button>`).join('')}</div>
+ <form class="comp" id="cf"><button type="button" class="ib" data-act="game" aria-label="Play This or That">${ic('dice')}</button><button type="button" class="ib" data-act="plan" aria-label="Plan a date">${ic('cal')}</button>
+  <input id="msg" autocomplete="off" placeholder="Message ${p.n}" aria-label="Message"><button class="ib send" aria-label="Send">${ic('send')}</button></form>
+ </div>`;
+}
+function gameHTML(p){
+ const g=S.game,i=g.picks.length;
+ if(i>=TOT.length)return '';
+ return `<div class="card2"><h4>This or That with ${p.n} · ${i+1} of ${TOT.length}</h4><div class="opts">${TOT[i].map((o,j)=>`<button data-act="tot:${j}">${o}</button>`).join('')}</div></div>`;
+}
+
+function vVibe(){
+ const m=S.me,n=m.ans.filter(a=>a!=null).length;
+ const top=P.map(p=>[p,compat(p)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1])[0];
+ const W=[[1,'A little'],[10,'Somewhat'],[50,'Very']];
+ return `<div class="sec">
+ <h3>Vibe check</h3><p class="sub">Answer for yourself, choose the answers you would accept from a match, and say how much it matters. Match percentages update as you go.</p>
+ <div class="meter"><i style="width:${n/Q.length*100}%"></i></div><p class="sub">${n} of ${Q.length} answered</p>
+ ${top?`<div class="lead">${av(top[0],48)}<div><small class="sub">Your top match right now</small><div><strong>${top[0].n}</strong></div></div><b>${top[1]}%</b></div>`:''}
+ ${Q.map(([t,o],q)=>`<div class="q"><h4>${t}</h4>
+  <label>Your answer</label><div class="opts">${o.map((x,i)=>`<button data-act="ans:${q}:${i}" aria-pressed="${m.ans[q]===i}">${x}</button>`).join('')}</div>
+  <label>Answers you'll accept</label><div class="opts acc">${o.map((x,i)=>`<button data-act="acc:${q}:${i}" aria-pressed="${m.acc[q].includes(i)}">${x}</button>`).join('')}</div>
+  <label>How much it matters</label><div class="seg">${W.map(([w,l])=>`<button data-act="imp:${q}:${w}" aria-pressed="${m.imp[q]===w}">${l}</button>`).join('')}</div></div>`).join('')}
+ </div>`;
+}
+
+function vProfile(){
+ const m=S.me,pct=[m.ver,m.bio.length>20,m.opening.length>5,m.ans.filter(a=>a!=null).length>=6,true].filter(Boolean).length*20;
+ const dated=S.matches.filter(x=>x.msgs.some(y=>y.k==='plan'&&y.st==='yes')&&!m.metFb.includes(x.id));
+ const me={...P[1],n:m.name,h:'#3b2516',s:'#c99470',c:'#d81b4f',hs:'short',ph:['mountain']};
+ return `<div class="sec">
+ <div class="me">${av(me,110)}<h3>${m.name}, 29 ${m.ver?`<span class="ver">${ic('check')}</span>`:''}</h3>
+ <div style="width:200px"><div class="meter"><i style="width:${pct}%"></i></div></div><small class="sub">Profile ${pct}% complete</small>
+ ${m.ver?'':`<button class="btn sm" data-act="verify">${ic('shield')} Verify with a selfie</button>`}</div>
+ ${dated.map(x=>{const p=byId(x.id);return `<div class="banner"><span>How was your date with <b>${p.n}</b>? Only we see your answer.</span></div><div class="opts" style="margin:6px 0 10px"><button data-act="met:${x.id}:1">Great, want another</button><button data-act="met:${x.id}:2">It was okay</button><button data-act="met:${x.id}:3">Not for me</button></div>`}).join('')}
+ <h3>Looking for</h3><div class="seg" style="margin-top:8px"><button data-act="mode:date" aria-pressed="${m.mode==='date'}">Dating</button><button data-act="mode:friends" aria-pressed="${m.mode==='friends'}">Friends</button></div>
+ <h3>Your opening move</h3><p class="sub">Matches answer this to start the chat, so nobody stares at "hey".</p>
+ <input class="txt" id="opening" value="${esc(m.opening)}" aria-label="Your opening move question">
+ <h3>About you</h3><textarea id="bio" rows="3" aria-label="About you">${esc(m.bio)}</textarea>
+ <h3>Privacy and safety</h3>
+ <div class="set"><div>Incognito<small>Only people you like can see you.</small></div><button class="sw" role="switch" aria-checked="${m.incog}" data-act="incog" aria-label="Incognito"></button></div>
+ <div class="set"><div>Photo verified<small>A blue check shows matches you are real.</small></div><strong>${m.ver?'Yes':'Not yet'}</strong></div>
+ <div class="set"><div>Matches<small>${S.matches.length} matches · ${S.liked.length} likes sent</small></div><button class="btn sm ghost" data-act="reset">Reset demo</button></div>
+ </div>`;
+}
+
+/* ---------- profile sheet & modals ---------- */
+function openSheet(id){
+ const p=byId(id),c=compat(p),inDeck=S.deck[0]===id&&S.tab==='discover',m=match(id),liker=LIKED.includes(p);
+ const parts=[];p.pr.forEach((x,i)=>{parts.push(`<div class="pr"><small>${x[0]}</small><p>${x[1]}</p>${m?'':`<button class="heart" data-act="plike:${id}:${i}" aria-label="Like this answer and comment">${ic('heart')}</button>`}</div>`);if(p.ph[i+1])parts.push(`<div class="ph2">${photo(p,i+1)}</div>`)});
+ $('#ov').innerHTML=`<div class="sheet" role="dialog" aria-label="${p.n}'s profile"><div class="hero">${photo(p,0)}<button class="x" data-act="close" aria-label="Close">${ic('x')}</button></div>
+ <div class="sec" style="padding-bottom:0"><h2 style="font-size:30px;display:flex;gap:8px;align-items:center">${p.n}, ${p.a}${p.ver?`<span class="ver">${ic('check')}</span>`:''}</h2><p class="sub">${p.job} · ${p.km} km away${c!=null?` · <b style="color:var(--brand)">${c}% match</b>`:''}</p></div>
+ <div class="facts">${p.tags.map(t=>`<span>${t}</span>`).join('')}${Q.slice(0,3).map(([_,o],q)=>`<span>${o[p.ans[q]]}</span>`).join('')}</div>
+ ${parts.join('')}
+ ${m?'':`<div class="sheetbar"><button class="btn ghost" data-act="${inDeck?'nope':'spass:'+id}">${ic('x')} Pass</button><button class="btn" data-act="${inDeck?'like':'slike:'+id}">${ic('heartF')} ${liker?'Like back':'Like'}</button></div>`}
+ </div>`;
+ $('#ov').classList.add('show');
+}
+function openComment(id,i){
+ const p=byId(id);
+ const box=document.createElement('div');
+ box.innerHTML=`<div class="dim" data-act="closem"></div><form class="modal" id="cm"><h3>Like ${p.n}'s answer</h3><div class="quote"><small>${p.pr[i][0]}</small><p>${p.pr[i][1]}</p></div>
+ <textarea id="cmt" rows="2" placeholder="Add a comment to stand out" aria-label="Comment"></textarea>
+ <div class="mrow"><button type="button" class="btn ghost" data-act="closem">Cancel</button><button class="btn">${ic('heartF')} Send like</button></div></form>`;
+ box.id='cmbox';$('#ov').appendChild(box);
+ $('#cm').onsubmit=e=>{e.preventDefault();const t=$('#cmt').value.trim();closeOv();likeProfile(id,'like',t?{q:p.pr[i][0],t}:{q:p.pr[i][0],t:'Liked your answer'})};
+ setTimeout(()=>$('#cmt')?.focus(),50);
+}
+function closeOv(){$('#ov').classList.remove('show');$('#ov').innerHTML=''}
+function showMatch(p){
+ const c=compat(p);
+ $('#ov').innerHTML=`<div class="match" role="dialog" aria-label="New match"><div>${Array.from({length:12},(_,i)=>`<span class="hrt" style="left:${i*8.5}%;animation-delay:${(i%5)*.5}s">${ic('heartF')}</span>`).join('')}
+ <h2>You two clicked</h2><p>You and ${p.n} like each other.</p>
+ <div class="pair">${av({...P[1],h:'#3b2516',s:'#c99470',c:'#fff',hs:'short',ph:['mountain']},120)}${av(p,120)}</div>
+ ${c!=null?`<span class="pct">${c}% compatible</span>`:''}
+ <div class="om">${p.n}'s opening move:<br><b>${esc(p.open)}</b><br><small>You have 24 hours to answer.</small></div>
+ <button class="btn" data-act="chat:${p.id}">Answer now</button><button class="btn ghost" data-act="close">Keep swiping</button></div></div>`;
+ $('#ov').classList.add('show');
+}
+
+/* ---------- actions ---------- */
+function likeProfile(id,kind,cmt){
+ const p=byId(id);
+ if(!S.liked.includes(id))S.liked.push(id);
+ const di=S.deck.indexOf(id);if(di>-1){S.deck.splice(di,1);S.hist.push({id,dir:kind});S.ph=0}
+ if(match(id)){render();return}
+ const isMatch=p.likes||(kind==='spark'&&id%2===1)||cmt&&cmt.t.length>15;
+ if(isMatch){
+  S.matches.unshift({id,exp:Date.now()+24*H,msgs:cmt?[{f:'me',k:'cmt',q:cmt.q,t:cmt.t}]:[],seen:0});
+  render();showMatch(p);
+ }else{render();toast(kind==='spark'?`Spark sent. ${p.n} will see you first.`:cmt?`Like sent to ${p.n} with your comment.`:`Liked ${p.n}. You'll match if they like you back.`)}
+}
+function decide(dir){
+ const id=S.deck[0];if(!id)return;
+ if(dir==='spark'){if(S.sparks<1){toast('No Sparks left today. They refill at midnight.');return}S.sparks--}
+ if(dir==='nope'){S.deck.shift();S.hist.push({id,dir});S.ph=0;render();return}
+ likeProfile(id,dir);
+}
+function fly(dir){
+ const c=$('.card.top');if(!c){decide(dir);return}
+ c.classList.add('fly');
+ c.style.transform=dir==='spark'?'translateY(-140%)':`translateX(${dir==='like'?'':'-'}160%) rotate(${dir==='like'?'':'-'}24deg)`;
+ const st=c.querySelector(dir==='like'?'.l':dir==='nope'?'.n':'.s');if(st)st.style.opacity=1;
+ setTimeout(()=>decide(dir),matchMedia('(prefers-reduced-motion:reduce)').matches?0:280);
+}
+function bindDeck(){
+ const c=$('.card.top');if(!c)return;
+ let x0,y0,dx=0,dy=0,down=false;
+ c.addEventListener('pointerdown',e=>{if(e.target.closest('[data-act]'))return;down=true;x0=e.clientX;y0=e.clientY;dx=dy=0;c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(!down)return;dx=e.clientX-x0;dy=e.clientY-y0;
+  c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+  c.querySelector('.l').style.opacity=Math.max(0,dx/100);c.querySelector('.n').style.opacity=Math.max(0,-dx/100);c.querySelector('.s').style.opacity=Math.max(0,-dy/120-Math.abs(dx)/200)});
+ const up=()=>{if(!down)return;down=false;
+  if(dx>110)return fly('like');if(dx<-110)return fly('nope');if(dy<-120)return fly('spark');
+  if(Math.abs(dx)<6&&Math.abs(dy)<6){const r=c.getBoundingClientRect(),p=byId(+c.dataset.id);
+   S.ph=(S.ph+(x0-r.left>r.width/2?1:p.ph.length-1))%p.ph.length;render();return}
+  c.style.transition='transform .2s';c.style.transform='';c.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);setTimeout(()=>c.style.transition='',200)};
+ c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+}
+function reply(m,text,delay=1400){
+ const t=$('#typing');if(t)t.innerHTML=`<div class="typing">${byId(m.id).n} is typing…</div>`;
+ setTimeout(()=>{m.msgs.push({f:'them',t:text});if(S.chat===m.id&&S.tab==='chats')render();else{m.seen=0;render();toast(`New message from ${byId(m.id).n}`)}},delay);
+}
+function send(text){
+ const m=match(S.chat);if(!text||!m)return;
+ const first=!m.msgs.length,p=byId(m.id);
+ m.msgs.push(first?{f:'me',k:'cmt',q:`${p.n}'s opening move`,t:text}:{f:'me',t:text});m.exp=0;render();
+ reply(m,REPLIES[(m.msgs.length+m.id)%REPLIES.length]);
+}
+
+const ACT={
+ tab:k=>{S.tab=k;S.chat=null;S.game=null;closeOv();render();$('#view').scrollTop=0},
+ like:()=>{closeOv();fly('like')},nope:()=>{closeOv();fly('nope')},spark:()=>fly('spark'),
+ rewind:()=>{const h=S.hist.pop();if(!h)return;S.deck.unshift(h.id);S.liked=S.liked.filter(x=>x!==h.id);const m=match(h.id);if(m&&!m.msgs.length&&!LIKED.some(l=>l.id===h.id)&&h.dir!=='nope')S.matches=S.matches.filter(x=>x!==m);if(h.dir==='spark')S.sparks++;S.ph=0;render();toast('Brought back '+byId(h.id).n)},
+ boost:()=>{if(S.boost>Date.now()){toast('You are already boosted.');return}S.boost=Date.now()+30*6e4;render();toast('Boost on: you are a top profile nearby for 30 minutes.')},
+ widen:()=>{S.deck=P.filter(p=>!S.liked.includes(p.id)&&!match(p.id)).map(p=>p.id);S.hist=[];render()},
+ pinfo:id=>openSheet(+id),
+ close:()=>closeOv(),
+ closem:()=>$('#cmbox')?.remove(),
+ plike:(id,i)=>openComment(+id,+i),
+ slike:id=>{closeOv();likeProfile(+id,'like')},
+ spass:id=>{closeOv();S.picksPassed.push(+id);render();toast('Passed. We will tune tomorrow\'s picks.')},
+ reveal:id=>{if(S.reveals<1){toast('No reveals left today. Like your picks to find them.');return}S.reveals--;S.revealed.push(+id);render()},
+ chat:id=>{closeOv();S.tab='chats';S.chat=+id;S.game=null;render();setTimeout(()=>$('#msg')?.focus(),50)},
+ back:()=>{S.chat=null;S.game=null;render()},
+ ice:i=>{const b=document.querySelectorAll('.ices button')[i];$('#msg').value=b.textContent;$('#msg').focus()},
+ extend:id=>{const m=match(+id);m.exp+=24*H;m.ext=1;render();toast('Match extended by 24 hours.')},
+ game:()=>{S.game={id:S.chat,picks:[]};render()},
+ tot:j=>{const g=S.game,m=match(g.id),p=byId(g.id);g.picks.push(+j);
+  if(g.picks.length>=TOT.length){const items=TOT.map((o,i)=>{const theirs=(p.id+i*3+p.ans[i%8])%2;return [o[g.picks[i]],o[theirs]]});
+   const agree=items.filter(x=>x[0]===x[1]).length;m.msgs.push({f:'me',k:'game',items,agree});m.exp=0;S.game=null;render();
+   reply(m,agree>=3?`${agree} out of 5! We should test this in real life.`:`Only ${agree}? Opposites attract, right?`);}else render()},
+ plan:()=>{const m=match(S.chat),p=byId(m.id);const ideas=IDEAS.slice((p.id)%3,(p.id)%3+3);
+  const box=document.createElement('div');box.id='cmbox';
+  box.innerHTML=`<div class="dim" data-act="closem"></div><div class="modal"><h3>Plan a date with ${p.n}</h3><p class="sub">Ideas picked from what you both like. Send one and they can accept with a tap.</p>${ideas.map(([t,d])=>`<button class="conv" data-act="planpick:${IDEAS.findIndex(x=>x[0]===t)}"><div><b>${t}</b><span>${d}</span></div>${ic('send')}</button>`).join('')}</div>`;
+  $('#ov').classList.add('show');$('#ov').appendChild(box)},
+ planpick:i=>{closeOv();const m=match(S.chat);const pl={f:'me',k:'plan',idea:IDEAS[i][0],st:'wait'};m.msgs.push(pl);m.exp=0;render();
+  setTimeout(()=>{pl.st='yes';m.msgs.push({f:'them',t:'Yes! I am in. Saturday?'});render()},1800)},
+ video:()=>{const p=byId(S.chat);$('#ov').innerHTML=`<div class="vid" role="dialog" aria-label="Video date"><div style="display:grid;justify-items:center;gap:10px;align-self:center">${av(p,160)}<h3>Calling ${p.n}…</h3><span style="opacity:.7">Video dates stay inside the app. Your number stays private.</span></div><div class="self">You</div><button class="end" data-act="close" aria-label="End call">${ic('x')}</button></div>`;$('#ov').classList.add('show')},
+ safe:()=>{const p=byId(S.chat);const box=document.createElement('div');box.id='cmbox';
+  box.innerHTML=`<div class="dim" data-act="closem"></div><div class="modal"><h3>${ic('shield')} Date safety</h3>
+  <button class="conv" data-act="safeok:share"><div><b>Share my date plan</b><span>Send who, where and when to a trusted friend.</span></div></button>
+  <button class="conv" data-act="safeok:check"><div><b>Set a check-in</b><span>We'll ask if you're okay two hours in.</span></div></button>
+  <button class="conv" data-act="safeok:report"><div><b>Unmatch or report ${p?p.n:''}</b><span>Private. They are never told who reported.</span></div></button></div>`;
+  $('#ov').classList.add('show');$('#ov').appendChild(box)},
+ safeok:k=>{closeOv();toast({share:'Date plan ready to share with your trusted contact.',check:'Check-in set for two hours after your date starts.',report:'Thanks. Our safety team will review this.'}[k])},
+ ans:(q,i)=>{S.me.ans[q]=+i;if(!S.me.acc[q].includes(+i))S.me.acc[q].push(+i);keep(render)},
+ acc:(q,i)=>{const a=S.me.acc[q];i=+i;if(a.includes(i)){if(a.length>1)a.splice(a.indexOf(i),1);else toast('Accept at least one answer.')}else a.push(i);keep(render)},
+ imp:(q,w)=>{S.me.imp[q]=+w;keep(render)},
+ mode:k=>{S.me.mode=k;render();toast(k==='date'?'Dating mode: showing people looking for love.':'Friends mode: showing people looking for new friends.')},
+ incog:()=>{S.me.incog=!S.me.incog;render()},
+ verify:()=>{toast('Checking your selfie against your photos…');setTimeout(()=>{S.me.ver=true;render();toast('Verified. Your blue check is live.')},1600)},
+ met:(id,v)=>{S.me.metFb.push(+id);render();toast(v==='1'?'Love that. We will look for more people like them.':'Thanks. This quietly tunes your picks.')},
+ reset:()=>{S=fresh();closeOv();render();toast('Demo reset.')}
+};
+function keep(fn){const v=$('#view'),y=v.scrollTop;fn();v.scrollTop=y}
+
+$('#app').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const [k,...a]=b.dataset.act.split(':');
+ if(ACT[k]){e.preventDefault();ACT[k](...a)}
+});
+$('#app').addEventListener('submit',e=>{if(e.target.id==='cf'){e.preventDefault();const i=$('#msg');send(i.value.trim());}});
+$('#app').addEventListener('input',e=>{if(e.target.id==='bio')S.me.bio=e.target.value;if(e.target.id==='opening')S.me.opening=e.target.value;save()});
+addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea'))return;
+ if(e.key==='Escape'){closeOv();return}
+ if(S.tab!=='discover'||$('#ov').classList.contains('show'))return;
+ if(e.key==='ArrowRight')fly('like');else if(e.key==='ArrowLeft')fly('nope');else if(e.key==='ArrowUp'){e.preventDefault();fly('spark')}
+});
+setInterval(()=>{
+ const t=Date.now();
+ document.querySelectorAll('[data-exp]').forEach(el=>el.textContent=fmt(+el.dataset.exp-t));
+ const n=$('[data-noon]');if(n)n.textContent=fmt(nextNoon()-t);
+ const b=$('[data-boost]');if(b){if(S.boost>t)b.textContent='Boosted '+fmt(S.boost-t);else render()}
+},1000);
+
+/* ---------- feature guide ---------- */
+const GUIDE=[
+ ['Tinder','the swipe that started it all',[['Swipe right to like, left to pass, with stamps that follow your finger','discover'],['Tap either side of a photo to flip through photos','discover'],['Super like, here called a Spark (swipe up)','discover'],['Rewind your last swipe','discover'],['Boost: be a top profile nearby for 30 minutes','discover'],['See who already liked you','picks'],['Photo verification with a blue check','profile']]],
+ ['Bumble','first moves and momentum',[['24-hour match timer with countdown rings','chats'],['Opening moves: your question starts the chat','profile'],['Extend a match once before it expires','chats'],['Dating and Friends modes','profile'],['In-app video dates that keep your number private','chats']]],
+ ['Hinge','profiles built to start conversations',[['Answers to prompts on every profile','discover'],['Like one specific answer and add a comment','discover'],['Most compatible pick each day','picks'],['After-date feedback that tunes your picks','profile']]],
+ ['OkCupid','matching on what matters',[['Answer questions, choose answers you accept, rate how much it matters','vibe'],['A real match percentage on every profile, updated live','vibe']]],
+ ['Coffee Meets Bagel','fewer, better matches',[['A small set of curated picks each day, with a countdown to the next batch','picks'],['Icebreaker suggestions in every new chat','chats']]],
+ ['Perfect Match originals','what nobody else does',[['This or That: a five-question game inside the chat','chats'],['Date planner: send a date idea they can accept with a tap','chats'],['Date safety: share your plan, set a check-in, report privately','chats'],['Your top match updates live while you answer questions','vibe']]]
+];
+$('#apps').innerHTML=GUIDE.map(([a,s,f],gi)=>`<div class="ap${gi===5?' og':''}"><h2>${a}<small>${s}</small></h2><ul>${f.map(([t,tab])=>`<li><span>${t}</span><button data-go="${tab}">Try it</button></li>`).join('')}</ul></div>`).join('');
+$('#apps').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;
+ const tab=b.dataset.go;S.tab=tab;S.game=null;
+ if(tab==='chats'&&/game|planner|safety|Icebreaker|video/i.test(b.previousElementSibling.textContent))S.chat=S.matches.find(m=>m.msgs.length&&!m.msgs.some(x=>x.k==='plan'))?.id??S.matches[0].id;else S.chat=null;
+ closeOv();render();const ph=$('.phone');ph.classList.remove('flash');void ph.offsetWidth;ph.classList.add('flash');
+ if(innerWidth<980)ph.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* ---------- boot ---------- */
+function start(d){
+ S=d&&d.S&&d.S.me?d.S:null;
+ if(!S)try{const j=JSON.parse(localStorage.getItem('pm-state'));if(j&&j.me&&j.matches)S=j}catch(e){}
+ if(!S)S=fresh();
+ closeOv();render();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
