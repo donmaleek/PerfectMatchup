@@ -39,9 +39,10 @@ img, svg { max-width: 100%; display: block; }
   border-radius: 99px; background: var(--nav-bg); border: 1px solid var(--nav-line); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: 0 10px 40px -12px rgba(60, 0, 20, .22); transition: background .35s, border-color .35s, box-shadow .35s, max-width .5s cubic-bezier(.2, .8, .2, 1); }
 .nav.solid .nav-in { max-width: 1040px; }
-.logo { display: flex; align-items: center; gap: 9px; font: 600 19px Sora, sans-serif; color: var(--nav-ink, var(--brand)); text-decoration: none; letter-spacing: -0.03em; white-space: nowrap; margin-right: auto; }
+.logo { display: flex; flex-shrink: 0; align-items: center; gap: 9px; font: 600 19px Sora, sans-serif; color: var(--nav-ink, var(--brand)); text-decoration: none; letter-spacing: -0.03em; white-space: nowrap; margin-right: auto; }
 .logo b { font-weight: 800; color: var(--brand); }
-.logo .wm b { margin-left: .3em; }
+.logo .wm b { margin-left: .42em; }
+.logo .wm .up { margin-left: .45em; }
 .logo .wm { display: inline-flex; align-items: center; }
 .logo .up { display: inline-flex; align-items: center; gap: 1px; margin-left: 4px; padding: 2px 6px 3px 7px; border-radius: 8px 8px 8px 2px; background: linear-gradient(135deg, #ffd66b, var(--spark) 55%, #ffad1f);
   color: #3b2200; font: italic 400 19px/1 "Instrument Serif", Georgia, serif; letter-spacing: 0; transform: translateY(-5px) rotate(-6deg); box-shadow: 0 4px 14px -4px rgba(255, 173, 31, .7);
@@ -89,19 +90,42 @@ img, svg { max-width: 100%; display: block; }
 .menu-foot .nav-btn { min-height: 56px; font-size: 17px; justify-content: space-between; padding-left: 26px; }
 .menu-foot p { font-size: 14px; color: rgba(255, 255, 255, .55); text-align: center; }
 body.menu-open { overflow: hidden; }
+/* short screens (small phones, phones in landscape): tighter menu so "Sign in" stays on screen */
+@media (max-height: 760px) {
+  .menu { padding-top: 88px; padding-bottom: 20px; }
+  .menu-links a { font-size: clamp(22px, 4.6vh, 36px); padding: 8px 0; }
+  .menu-foot { padding-top: 18px; gap: 8px; }
+  .menu-foot .nav-btn { min-height: 50px; }
+}
 body.menu-open .nav { --nav-bg: rgba(255, 255, 255, .08); --nav-line: rgba(255, 255, 255, .16); --nav-ink: #fff; transform: none; }
 body.menu-open .logo b { color: #ff8fae; }
 
-@media (max-width: 960px) {
+@media (max-width: 1199px) {
   .links { display: none; }
   .burger { display: block; }
   .nav-in { padding-left: 14px; }
 }
-@media (max-width: 420px) {
-  .nav-cta .nav-btn span { display: none; }
+/* phones: logo, one round "join" button and the menu button; everything else lives in the menu */
+@media (max-width: 560px) {
+  .nav { padding-left: 10px; padding-right: 10px; }
+  .nav-in { height: 56px; padding: 0 6px 0 14px; gap: 8px; }
+  .nav-cta { gap: 6px; }
+  .nav-cta .nav-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read by screen readers */
   .nav-cta .nav-btn { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
   .nav-cta .nav-btn svg { background: none; }
-  .logo { font-size: 17px; }
+  .nav-progress { left: 20px; right: 20px; }
+  .logo { font-size: 17px; gap: 7px; }
+  .logo img { width: 28px; height: 28px; }
+  .logo .wm b { margin-left: .3em; }
+  .logo .wm .up { margin-left: .3em; font-size: 17px; padding: 2px 5px 3px 6px; transform: translateY(-4px) rotate(-6deg); }
+  .menu { clip-path: circle(0 at calc(100% - 38px) 40px); padding-top: 96px; }
+  .menu.open { clip-path: circle(150% at calc(100% - 38px) 40px); }
+}
+/* the smallest phones (iPhone SE, small Androids): the menu holds "Join free" too */
+@media (max-width: 374px) {
+  .nav-cta .nav-btn { display: none; }
+  .logo { font-size: 16px; }
+  .logo .up svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav, .nav-in, .links .pill, .menu, .menu-links a, .menu-foot { transition: none !important; }
@@ -329,9 +353,9 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .totop { position: relative; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; display: grid; place-items: center; transition: background .2s, transform .2s; }
 .totop:hover { background: rgba(255, 61, 116, .25); transform: translateY(-3px); }
 .totop .up { width: 20px; height: 20px; }
-.totop .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.totop .ring circle { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 2; }
-.totop .ring .fill { stroke: #ff4d80; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+.totop .tring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.totop .tring circle { fill: none; stroke: rgba(255, 255, 255, .12); stroke-width: 2; }
+.totop .tring .prog { stroke: #ff4d80; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
 .roll:focus-visible, .totop:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
 @media (max-width: 900px) {
   .foot-top { grid-template-columns: minmax(0, 1fr); }
@@ -341,7 +365,8 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
   .foot-links > div:first-child { grid-column: 1 / -1; }
   .foot-links > div:first-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .foot-bar .made { margin-left: 0; order: 3; width: 100%; }
-  .foot-bar .totop { margin-left: auto; }
+  .foot-bar { padding-right: 60px; }
+  .foot-bar .totop { position: absolute; right: 0; top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .foot-kicker .dot, .foot-bar .made svg, .foot-mark em, .logo:hover .up svg { animation: none; }
@@ -378,12 +403,16 @@ section { padding: clamp(64px, 9vw, 120px) 0; }
 .menu-signin { display: block; text-align: center; padding: 14px; color: rgba(255, 255, 255, .75); text-decoration: none; font-size: 15px; }
 .menu-signin b { color: #fff; }
 @media (max-width: 560px) { .nav-me .hi { display: none; } .nav-me { padding: 4px; } }
-@media (max-width: 420px) { .nav-signin { padding: 10px 8px; font-size: 14px; } .member .nav-me { display: none; } }
-@media (max-width: 430px) { .nav-signin { display: none; } }
+@media (max-width: 560px) { .nav-signin { display: none; } .member .nav-me { display: none; } }
 
 /* nav: Black Ops gets a gold touch */
 .links a.nav-ops { display: inline-flex; align-items: center; gap: 6px; color: #ffc83d; }
 .links a.nav-ops svg { width: 12px; height: 12px; }
 .links a.nav-ops:hover, .links a.nav-ops.on { color: #ffe08a; }
-@media (max-width: 1180px) { .links a { padding-left: 11px; padding-right: 11px; } }
 .menu-links a[href="/black-ops"] { color: #ffc83d; }
+
+/* Big monitors and TVs: scale the content (not the full-screen backgrounds) so the page fills the screen
+   instead of sitting in a small strip. Breakpoints are the real screen width. */
+@media (min-width: 1800px) { .wrap, .nav-in, .menu { zoom: 1.15; } }
+@media (min-width: 2300px) { .wrap, .nav-in, .menu { zoom: 1.4; } }
+@media (min-width: 3000px) { .wrap, .nav-in, .menu { zoom: 1.9; } }
