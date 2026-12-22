@@ -8,6 +8,7 @@ import { api } from '../../lib/api';
 import { remember } from '../../lib/cache';
 import { useEvents, useSession } from '../../lib/session';
 import { fonts, useTheme } from '../../lib/theme';
+import { useScreen } from '../../lib/screen';
 import { Ambient, GRAD, Squeeze, TAB_SPACE, Wordmark, shadow } from '../../components/fancy';
 import SwipeCard from '../../components/SwipeCard';
 import { Button, Empty, Loading, Row, Screen, T, fmtLeft, toast, useTick } from '../../components/ui';
@@ -30,6 +31,7 @@ export default function Discover() {
   const c = useTheme();
   const router = useRouter();
   const { me, setMe, setNewMatch, meta } = useSession();
+  const { width: screenW } = useScreen();
   const [cards, setCards] = useState(null);
   const [canRewind, setCanRewind] = useState(false);
   const topRef = useRef(null);
@@ -116,10 +118,11 @@ export default function Discover() {
     }
   };
 
+  const narrow = screenW < 380;
   const boostLeft = me.boostedUntil ? new Date(me.boostedUntil).getTime() - Date.now() : 0;
   const header = (
     <Row style={{ justifyContent: 'space-between', paddingHorizontal: 18, paddingTop: 8, paddingBottom: 10 }}>
-      <Wordmark size={19} />
+      <Wordmark size={narrow ? 16 : 19} />
       {boostLeft > 0 ? (
         <View style={[st.pill, { backgroundColor: 'rgba(255,200,61,0.16)', borderColor: 'rgba(255,200,61,0.45)' }]}>
           <Ionicons name="flash" size={13} color={c.spark} />
@@ -165,12 +168,12 @@ export default function Discover() {
               />
             ))}
           </View>
-          <Row gap={12} style={{ justifyContent: 'center', alignItems: 'center', height: 92, marginBottom: TAB_SPACE - 10 }}>
-            <Round icon="arrow-undo" label="Rewind last swipe" color={c.spark} size={46} onPress={rewind} disabled={!canRewind} />
-            <Round icon="close" label="Pass" color="#FF6B7D" size={62} onPress={() => topRef.current?.fling('pass')} />
-            <Round icon="star" label="Send a Spark" color={c.spark} size={50} onPress={() => topRef.current?.fling('spark')} />
-            <Round icon="heart" label="Like" size={68} glow onPress={() => topRef.current?.fling('like')} />
-            <Round icon="flash" label="Boost my profile" color="#B98CFF" size={46} onPress={boost} />
+          <Row gap={narrow ? 8 : 12} style={{ justifyContent: 'center', alignItems: 'center', height: 92, marginBottom: TAB_SPACE - 10 }}>
+            <Round icon="arrow-undo" label="Rewind last swipe" color={c.spark} size={narrow ? 42 : 46} onPress={rewind} disabled={!canRewind} />
+            <Round icon="close" label="Pass" color="#FF6B7D" size={narrow ? 56 : 62} onPress={() => topRef.current?.fling('pass')} />
+            <Round icon="star" label="Send a Spark" color={c.spark} size={narrow ? 46 : 50} onPress={() => topRef.current?.fling('spark')} />
+            <Round icon="heart" label="Like" size={narrow ? 62 : 68} glow onPress={() => topRef.current?.fling('like')} />
+            <Round icon="flash" label="Boost my profile" color="#B98CFF" size={narrow ? 42 : 46} onPress={boost} />
           </Row>
         </>
       ) : (

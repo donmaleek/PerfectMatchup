@@ -82,11 +82,13 @@ export default function EditProfile() {
           <T size={13} mute style={{ marginBottom: 10 }}>Add up to {max}. Tap a photo to make it your main one. Clear, recent photos of you get the most matches.</T>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {me.photos.map((p, i) => (
-              <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={i === 0 ? 'Main photo' : 'Make this your main photo'} onPress={() => i && makeMain(p.id)} style={{ width: '31%', aspectRatio: 4 / 5, borderRadius: 14, overflow: 'hidden', backgroundColor: c.soft }}>
-                <Image source={{ uri: p.url }} style={{ width: '100%', height: '100%' }} />
-                {i === 0 ? <View style={{ position: 'absolute', left: 6, bottom: 6, backgroundColor: c.brand, borderRadius: 99, paddingHorizontal: 8, paddingVertical: 2 }}><T size={12} color="#fff" weight="800">Main</T></View> : null}
+              <View key={p.id} style={{ width: '31%', aspectRatio: 4 / 5, borderRadius: 14, overflow: 'hidden', backgroundColor: c.soft }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={i === 0 ? 'Main photo' : 'Make this your main photo'} onPress={() => i && makeMain(p.id)} style={{ width: '100%', height: '100%' }}>
+                  <Image source={{ uri: p.url }} style={{ width: '100%', height: '100%' }} />
+                  {i === 0 ? <View style={{ position: 'absolute', left: 6, bottom: 6, backgroundColor: c.brand, borderRadius: 99, paddingHorizontal: 8, paddingVertical: 2 }}><T size={12} color="#fff" weight="800">Main</T></View> : null}
+                </Pressable>
                 <IconButton icon="close" label="Remove photo" color="#fff" bg="rgba(0,0,0,.55)" size={30} onPress={() => removePhoto(p.id)} style={{ position: 'absolute', top: 6, right: 6 }} />
-              </Pressable>
+              </View>
             ))}
             {me.photos.length < max ? (
               <Pressable accessibilityRole="button" accessibilityLabel="Add a photo" onPress={addPhoto} disabled={uploading} style={{ width: '31%', aspectRatio: 4 / 5, borderRadius: 14, borderWidth: 2, borderStyle: 'dashed', borderColor: c.brand, alignItems: 'center', justifyContent: 'center' }}>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, Image, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useScreen } from '../lib/screen';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
@@ -25,7 +26,7 @@ const PHOTOS = [
 
 /* ---------- the drifting wall of faces behind the form ---------- */
 function PhotoWall({ height }) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const cols = width > 900 ? 6 : width > 600 ? 4 : 3;
   const gap = 10;
   const tileW = Math.min(190, (Math.min(width, 1200) - gap * (cols + 1)) / cols);
@@ -169,7 +170,7 @@ const ageOf = (s) => {
 export default function SignIn() {
   const { signIn } = useSession();
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { height, width: screenW } = useScreen();
   const [mode, setMode] = useState(initialMode);
   const [step, setStep] = useState(0);
   const [f, setF] = useState({ email: '', password: '', name: '', birthdate: '', gender: '', interestedIn: [], code: '' });
@@ -282,8 +283,8 @@ export default function SignIn() {
                 <Pressable onPress={goHome} accessibilityRole="link" accessibilityLabel="Perfect Matchup home"
                   style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: 10 }, pressed && { opacity: 0.8 }]}>
                   <Beat />
-                  <Text style={st.word}>perfect<Text style={{ color: '#FF9AB6' }}> match</Text></Text>
-                  <View style={st.up}><Text style={st.upT}>up ↑</Text></View>
+                  <Text style={[st.word, screenW < 360 && { fontSize: 18 }]}>perfect<Text style={{ color: '#FF9AB6' }}> match</Text></Text>
+                  <View style={st.up}><Text style={[st.upT, screenW < 360 && { fontSize: 12 }]}>up ↑</Text></View>
                 </Pressable>
               </View>
             </View>

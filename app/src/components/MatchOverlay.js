@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, Image, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useScreen } from '../lib/screen';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -39,7 +40,7 @@ function Photo({ uri, side, anim }) {
 export default function MatchOverlay() {
   const { newMatch, setNewMatch, me } = useSession();
   const router = useRouter();
-  const { height } = useWindowDimensions();
+  const { height } = useScreen();
   const left = useRef(new Animated.Value(0)).current;
   const right = useRef(new Animated.Value(0)).current;
   const heart = useRef(new Animated.Value(0)).current;

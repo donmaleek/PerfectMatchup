@@ -13,6 +13,11 @@
       html, body { height: 100%; }
       body { overflow: hidden; background-color: #14030B; }
       #root { display: flex; height: 100%; flex: 1; }
+      /* Big monitors and TVs: scale the whole app up instead of a small phone-width column.
+         Screen-size code reads this through src/lib/screen.js. */
+      @media (min-width: 1800px) { body { zoom: 1.25; } }
+      @media (min-width: 2300px) { body { zoom: 1.6; } }
+      @media (min-width: 3000px) { body { zoom: 2.2; } }
     </style>
   </head>
   <body>

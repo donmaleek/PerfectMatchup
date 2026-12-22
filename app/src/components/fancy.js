@@ -79,7 +79,7 @@ export function Ambient({ photo, opacity = 0.42 }) {
   }, [v]);
   const tx = v.interpolate({ inputRange: [0, 1], outputRange: [-30, 30] });
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    <View style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]} pointerEvents="none">
       {photo ? <Image source={{ uri: photo }} blurRadius={Platform.OS === 'web' ? 0 : 40} style={[StyleSheet.absoluteFill, { opacity }, Platform.OS === 'web' && { filter: 'blur(48px) saturate(1.4)', transform: [{ scale: 1.25 }] }]} resizeMode="cover" /> : null}
       <Animated.View style={{ position: 'absolute', width: 420, height: 420, borderRadius: 210, top: -160, right: -140, backgroundColor: 'rgba(255,61,116,0.22)', transform: [{ translateX: tx }], ...(Platform.OS === 'web' ? { filter: 'blur(60px)' } : {}) }} />
       <LinearGradient colors={['rgba(20,3,11,0.35)', 'rgba(20,3,11,0.75)', '#14030B']} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />

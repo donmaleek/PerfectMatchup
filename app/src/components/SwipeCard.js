@@ -1,5 +1,6 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
-import { Animated, Image, PanResponder, Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, PanResponder, Platform, StyleSheet, Text, View } from 'react-native';
+import { useScreen } from '../lib/screen';
 import { LinearGradient } from 'expo-linear-gradient';
 import { IconButton, Verified } from './ui';
 import { fonts } from '../lib/theme';
@@ -13,7 +14,7 @@ const SWIPE_UP = 120;
  * The parent calls ref.current.fling('like' | 'pass' | 'spark') for the buttons.
  */
 const SwipeCard = forwardRef(function SwipeCard({ profile: p, top, onSwipe, onInfo }, ref) {
-  const { width } = useWindowDimensions();
+  const { width } = useScreen();
   const pos = useRef(new Animated.ValueXY()).current;
   const [photo, setPhoto] = useState(0);
   const cardW = useRef(width);

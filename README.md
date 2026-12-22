@@ -93,7 +93,7 @@ The production server already runs other sites behind its own **nginx**, so Perf
 
 **HTTPS:** certbot issued one certificate for perfectmatchup.com, www and app (`certbot --nginx -d perfectmatchup.com -d www.perfectmatchup.com -d app.perfectmatchup.com`); the certbot timer renews it automatically.
 
-**A new release:** build the web app (`cd app && EXPO_PUBLIC_SITE_URL=https://perfectmatchup.com npx expo export --platform web --output-dir dist`), copy `server/` (without `node_modules` or `.env`), `site/` and `app/dist` into a new release folder. In its `server/` run `npm ci --omit=dev && npx prisma generate`, then `npx prisma db push` with `DATABASE_URL` from the secrets file. Then point `current` at the release and run `pm2 restart perfectmatchup-api`. To roll back, point `current` at the previous release and restart.
+**A new release:** build the web app (`cd app && EXPO_PUBLIC_SITE_URL=https://perfectmatchup.com npx expo export --platform web --output-dir dist`), copy `server/` (without `node_modules`, `.env` or the local `.devdb` database), `site/` and `app/dist` into a new release folder. In its `server/` run `npm ci --omit=dev && npx prisma generate`, then `npx prisma db push` with `DATABASE_URL` from the secrets file. Then point `current` at the release and run `pm2 restart perfectmatchup-api`. To roll back, point `current` at the previous release and restart.
 
 ## Build the iPhone and Android apps
 

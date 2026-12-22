@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ambient, GRAD, RingAvatar, Squeeze, native, shadow } from '../../components/fancy';
 import { useCall } from '../../lib/calls';
+import { useScreen } from '../../lib/screen';
 import { api } from '../../lib/api';
 import { useEvents, useSession } from '../../lib/session';
 import { fonts, useTheme } from '../../lib/theme';
@@ -235,6 +236,7 @@ function Bubble({ m, mine, other, me, onPlan, onPlay, onSharePlan, onCallBack })
 export default function Chat() {
   const { id, safety } = useLocalSearchParams();
   const calls = useCall();
+  const narrow = useScreen().width < 380; // small phones get slimmer header buttons
   const c = useTheme();
   const router = useRouter();
   const { me, sendTyping, refreshUnread } = useSession();
@@ -402,10 +404,10 @@ export default function Chat() {
     <Screen>
       <Ambient photo={o.photos[0]} opacity={0.16} />
       <Row gap={4} style={{ paddingHorizontal: 8, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.08)', backgroundColor: 'rgba(30,8,20,0.72)', ...(Platform.OS === 'web' ? { backdropFilter: 'blur(16px)' } : {}) }}>
-        <IconButton icon="chevron-back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/chats'))} />
+        <IconButton icon="chevron-back" label="Back" size={narrow ? 38 : 48} onPress={() => (router.canGoBack() ? router.back() : router.replace('/chats'))} />
         <Pressable accessibilityRole="button" accessibilityLabel={`View ${o.name}'s profile`} onPress={() => router.push(`/profile/${o.id}`)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 }}>
           <View>
-            <RingAvatar uri={o.photos[0]} size={38} />
+            <RingAvatar uri={o.photos[0]} size={narrow ? 32 : 38} />
             {online ? <View style={{ position: 'absolute', right: 1, bottom: 1, width: 13, height: 13, borderRadius: 7, backgroundColor: '#3BE38B', borderWidth: 2.5, borderColor: '#1E0814' }} /> : null}
           </View>
           <View style={{ flex: 1 }}>
@@ -415,9 +417,9 @@ export default function Chat() {
             </T>
           </View>
         </Pressable>
-        <IconButton icon="call" label={`Voice call ${o.name}`} size={42} iconSize={20} onPress={() => callNow(false)} />
-        <IconButton icon="videocam" label={`Video date with ${o.name}`} size={42} iconSize={22} onPress={() => callNow(true)} />
-        <IconButton icon="shield-checkmark" label="Safety tools" onPress={() => setSheet('safety')} />
+        <IconButton icon="call" label={`Voice call ${o.name}`} size={narrow ? 36 : 42} iconSize={narrow ? 18 : 20} onPress={() => callNow(false)} />
+        <IconButton icon="videocam" label={`Video date with ${o.name}`} size={narrow ? 36 : 42} iconSize={narrow ? 20 : 22} onPress={() => callNow(true)} />
+        <IconButton icon="shield-checkmark" label="Safety tools" size={narrow ? 38 : 48} onPress={() => setSheet('safety')} />
       </Row>
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={0}>
@@ -474,7 +476,7 @@ export default function Chat() {
               returnKeyType="send"
               maxLength={2000}
               accessibilityLabel="Message"
-              style={{ flex: 1, minHeight: 40, color: c.ink, paddingHorizontal: 8, fontSize: 16, fontFamily: fonts.body, ...(Platform.OS === 'web' ? { outlineStyle: 'none' } : {}) }}
+              style={{ flex: 1, minWidth: 0, minHeight: 40, color: c.ink, paddingHorizontal: 8, fontSize: 16, fontFamily: fonts.body, ...(Platform.OS === 'web' ? { outlineStyle: 'none' } : {}) }}
             />
             <Squeeze onPress={() => send()} disabled={!text.trim()} label="Send" style={[{ width: 40, height: 40, borderRadius: 20, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }, text.trim() ? shadow('rgba(255,61,116,0.6)', 4, 16) : null]}>
               <LinearGradient colors={GRAD} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
